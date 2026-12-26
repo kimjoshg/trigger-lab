@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trigger Lab</title>
+<meta name="description" content="Test a Zendesk trigger change before it goes live, and learn how triggers work with six practice companies, ten hands-on lessons and a searchable guide.">
+<meta name="author" content="Kim Joshua Guzman">
+<meta property="og:title" content="Trigger Lab">
+<meta property="og:description" content="Test a Zendesk trigger change before it goes live, and learn how triggers work with six practice companies, ten hands-on lessons and a searchable guide.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e9eeee);--soft:light-dark(#4b5358,#a9b5b7);--rule:light-dark(#cfd5d6,#2c3a3d);--field:light-dark(#ffffff,#121c1f);--tint:light-dark(#eaf1f1,#142326);--teal:light-dark(#0b5d63,#7cc5c9);--bad:light-dark(#a3201b,#ff9d94);--gold:#ffd166}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:17px;margin:0}p{margin:0;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.soft{color:var(--soft)}.small{font-size:14px}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;min-height:44px;padding:8px 12px}
+button{cursor:pointer}button:hover{border-color:var(--teal)}button:disabled{opacity:.45;cursor:default}
+button.main{background:light-dark(#0b5d63,#7cc5c9);color:light-dark(#fff,#0d1416);border-color:transparent;font-weight:600}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+select,input,textarea{width:100%}code{overflow-wrap:anywhere}a{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:24px}
+#views{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--rule);margin-top:20px}
+#views button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 0;font-size:17px;font-weight:500;margin-bottom:-1px}
+#views button:not([aria-current]):hover{border-bottom-color:var(--rule)}#views [aria-current=page]{border-bottom-color:var(--teal);color:var(--teal);font-weight:600}
+.pick{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 18px;align-items:center;margin-top:20px}.pick label{grid-column:1/-1}.top .pick p{margin:0;font-size:16px}
+@media(max-width:560px){.pick{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}.top p{margin-top:12px;font-size:17px}
+#examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px}
+#examples button{text-align:left;display:flex;flex-direction:column;gap:3px;padding:12px 14px;line-height:1.35}
+#examples b{font-weight:600}#examples span{font-size:14px;color:var(--soft)}
+#examples [aria-pressed=true]{background:var(--tint);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+</style>
+<header class="band top"><div class="in">
+  <h1>Trigger Lab</h1>
+  <p>Test a Zendesk trigger change before you save it, and learn how triggers work by fixing real mistakes.</p>
+  <nav id="views" aria-label="Parts of this tool"><button id="v-test" data-v="test">Test a change</button><button id="v-learn" data-v="learn">Learn triggers</button><button id="v-guide" data-v="guide">Conditions and actions</button></nav>
+  <div data-view="test"><div class="pick"><label for="setPick">Practice company</label><select id="setPick"></select><p class="soft" id="sampleNote"></p></div>
+  <div id="examples" role="group" aria-label="Changes to try"></div></div>
+</div></header>
+
+<style>
+.learn{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+#lessons{list-style:none;margin:14px 0 0;padding:0}#lessons button{width:100%;text-align:left;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;display:flex;justify-content:space-between;gap:10px;padding:10px 8px}
+#lessons [aria-current=true]{background:var(--tint);font-weight:600;box-shadow:inset 3px 0 0 var(--teal)}#lessons span{font-size:14px;color:var(--teal);font-weight:600}
+#lesson h2{margin-bottom:14px}#lesson p{margin-bottom:12px;font-size:17px}
+#task{color:#fff;background:#31464a;padding:clamp(18px,2.6vw,30px);margin-top:22px;transition:background .3s}#task.pass{background:light-dark(#0b5d63,#0a484d)}
+#task :focus-visible{outline-color:#fff}#task h3{font-size:20px;margin-bottom:8px}#task ul{list-style:none;margin:16px 0;padding:0}
+#task li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px;padding:10px 0;border-top:1px solid #ffffff55;line-height:1.4}#task li:last-child{border-bottom:1px solid #ffffff55}
+#task li b{font-weight:600}#task .no b{color:var(--gold)}#task small{grid-column:2;font-size:14px}#task .tip{background:#ffffff1f;padding:12px 14px;font-size:16px}
+#task button{background:#fff;color:#14161a;border-color:#fff}#task button:hover{background:#ffd166;border-color:#ffd166}
+.qz{border-top:1px solid var(--rule);padding:18px 0}.qz h3{margin-bottom:10px;line-height:1.35}.qz button{display:block;width:100%;text-align:left;margin-bottom:8px;line-height:1.4}.qz button:disabled{opacity:1}
+.qz .yes{border-color:var(--teal);background:var(--tint);font-weight:600}.qz .bad{border-color:var(--bad);color:var(--bad)}#lesson .qz p{font-size:16px;margin:4px 0 0}
+@media(max-width:820px){.learn{grid-template-columns:minmax(0,1fr)}#lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}#lessons button{height:100%;align-items:center;line-height:1.3;font-size:15px}}
+</style>
+<main id="main">
+<section id="learn" class="band" data-view="learn" style="padding-top:20px"><div class="in learn">
+  <div><h3 id="done"></h3><ol id="lessons"></ol></div>
+  <div><div id="lesson"></div><div id="task" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+#verdict{background:#31464a;color:#fff;transition:background .3s}
+#verdict.pass{background:light-dark(#0b5d63,#0a484d)}#verdict.fail{background:light-dark(#8f1d1a,#6e1a18)}
+#verdict :focus-visible{outline-color:#fff}
+.vg{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);margin-top:24px}
+#say{font-size:18px;margin-top:10px}
+#flow{width:100%;display:block}#flow text{fill:#fff;font:14px Inter,system-ui,sans-serif}
+.ends{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.key{font-size:14px;margin-top:8px}.key i{display:inline-block;width:22px;height:10px;background:var(--gold);margin-right:6px}
+#checks{list-style:none;margin:0;padding:0}
+#checks li{display:grid;grid-template-columns:48px minmax(0,1fr);padding:11px 0;border-top:1px solid #ffffff55;line-height:1.4}#checks li:last-child{border-bottom:1px solid #ffffff55}
+#checks b{font-weight:600}#checks .no b{color:var(--gold)}
+#fixes{margin-top:18px}#fixes h3{margin-bottom:8px}#fixes button{display:block;width:100%;text-align:left;background:#fff;color:#14161a;border-color:#fff;margin-bottom:8px;line-height:1.35}#fixes button:hover{background:#ffd166;border-color:#ffd166}#fixes b{font-weight:600}#fixes span{display:block;font-size:14px}
+#checks small{grid-column:2;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:760px){.vg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="verdict" class="band" data-view="test" aria-live="polite"><div class="in">
+  <h2 id="head"></h2><p id="say"></p>
+  <div class="vg">
+    <div><div class="ends"><span>Team now</span><span>Team after the change</span></div>
+      <svg id="flow" role="img"></svg><p class="key"><i></i>Tickets that switch teams</p></div>
+    <div><ul id="checks"></ul><div id="fixes"></div></div>
+  </div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tools input{width:210px}
+#rows details{border-top:1px solid var(--rule)}#rows details:last-child{border-bottom:1px solid var(--rule)}
+#rows summary{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.3fr) 20px;gap:14px;padding:12px 0;cursor:pointer;list-style:none;align-items:baseline}
+#rows summary::-webkit-details-marker{display:none}#rows summary::after{content:"+";font-size:20px;line-height:1;color:var(--teal);text-align:right}#rows [open] summary::after{content:"–"}
+#rows .ch{display:flex;flex-wrap:wrap;gap:4px 16px}.ch b{font-weight:600}.ch .hot{color:var(--bad)}
+.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;background:var(--tint);padding:16px 18px;margin-bottom:14px}
+.tr ol{margin:8px 0 0;padding-left:22px}.tr li{margin-bottom:6px}.tr li span{display:block;font-size:14px;color:var(--soft)}
+.none{padding:20px 0;border-block:1px solid var(--rule)}
+@media(max-width:640px){#rows summary{grid-template-columns:minmax(0,1fr) 20px;gap:4px 10px}#rows summary>:nth-child(1){display:none}#rows summary .ch{grid-column:1}#rows summary::after{grid-column:2;grid-row:1}.tr{grid-template-columns:minmax(0,1fr)}}
+.tr>.tools{grid-column:1/-1}.good{color:var(--teal);font-weight:600}
+#tform{background:var(--tint);padding:clamp(14px,2vw,24px);margin-bottom:18px}#tform[hidden]{display:none}
+.tf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.tf .w{grid-column:span 2}.tf label{font-size:15px}
+@media(max-width:640px){.tf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools input[type=search]{width:100%}}
+</style>
+<section class="band" id="tickets" data-view="test learn"><div class="in">
+  <div class="bar"><div><h2>Ticket by ticket</h2><p class="soft" id="tixNote"></p></div>
+    <div class="tools" data-view="test"><input id="q" type="search" placeholder="Search tickets" aria-label="Search tickets"><button id="showAll" aria-pressed="false">Show all tickets</button><button id="addTicket" class="main">Add test ticket</button></div></div>
+  <form id="tform" hidden></form>
+  <div id="rows"></div>
+</div></section>
+
+<style>
+#edit{background:var(--tint)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px}
+#list{list-style:none;margin:0;padding:0}#list li{display:grid;grid-template-columns:38px minmax(0,1fr);background:var(--tint);position:relative}
+#list .grip{display:grid;place-items:center;padding:0;cursor:grab;touch-action:none;color:var(--soft)}#list .grip:hover{color:var(--teal)}
+#list .drag{z-index:3;background:var(--field);box-shadow:0 8px 22px #0005,0 0 0 2px var(--teal)}body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
+#list .cnt{font-size:13px;color:var(--soft);white-space:nowrap}
+#now{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;background:#31464a;color:#fff;padding:10px 16px;margin-bottom:18px}#now.pass{background:light-dark(#0b5d63,#0a484d)}#now.fail{background:light-dark(#8f1d1a,#6e1a18)}#now b{font-weight:600}#now a{color:#fff;margin-left:auto}
+#mine{margin-bottom:20px}#mine ul,#scan ul{list-style:none;margin:8px 0 0;padding:0}#mine li{display:flex;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding:6px 0;line-height:1.4;overflow-wrap:anywhere}#mine li button{flex:none}
+#scan{margin-top:26px}#scan li{border-top:1px solid var(--rule)}#scan li button{width:100%;text-align:left;border:0;background:none;padding:10px 6px;line-height:1.35}#scan span{display:block;font-size:14px;color:var(--soft)}
+#plain{background:var(--tint);padding:12px 14px;margin:14px 0 0;max-width:none;overflow-wrap:anywhere}#find{margin-bottom:10px}
+#list [data-sel]{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;align-items:baseline;gap:8px;text-align:left;padding:10px 6px;line-height:1.35}#list button{border-radius:0;border-width:0 0 1px;background:none}
+#list [aria-current=true]{background:var(--field);box-shadow:inset 0 0 0 2px var(--teal)}
+#list em{font-style:normal;font-size:13px;color:var(--bad);font-weight:600}#list .off{color:var(--soft);text-decoration:line-through}
+#form{background:var(--field);border:1px solid var(--rule);padding:clamp(14px,2vw,24px);align-self:start}
+#form h3{margin:22px 0 8px}.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr) 44px;gap:8px;margin-bottom:8px}.r.a{grid-template-columns:minmax(0,1.2fr) minmax(0,2.3fr) 44px}
+.r button{padding:0}.fixed{align-self:center;font-size:15px;overflow-wrap:anywhere}label{display:block;font-weight:500}label.on{display:flex;gap:10px;align-items:center;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:light-dark(#0b5d63,#7cc5c9);flex:none}
+@media(max-width:820px){.ed{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.r,.r.a{grid-template-columns:minmax(0,1fr) 44px;padding-bottom:10px;border-bottom:1px solid var(--rule)}.r>*{grid-column:1}.r>button{grid-column:2;grid-row:1}}
+</style>
+<section id="edit" class="band" data-view="test learn"><div class="in">
+  <div class="bar"><div><h2>Edit the triggers</h2><p class="soft">They run from top to bottom. Drag one to change its place, or use the arrow keys on its handle. The × number is how many tickets it fires on.</p></div>
+    <div class="tools"><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset edits</button><button id="add" class="main">Add trigger</button></div></div>
+  <div id="now"></div>
+  <div id="mine"></div>
+  <div class="ed"><div><input id="find" type="search" placeholder="Find a trigger" aria-label="Find a trigger"><ol id="list"></ol><div id="scan" data-view="test"></div></div><div id="form"></div></div><p id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.two h2{margin-bottom:12px}fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;padding:0;margin-bottom:4px}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px}
+#note{height:330px;line-height:1.5;resize:vertical}#max{width:90px}.maxr{display:flex;align-items:center;gap:12px;margin-top:8px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" data-view="test"><div class="in two">
+  <div><h2>Safety checks</h2><p class="soft" style="margin-bottom:16px">Choose what must stay true. One broken check fails the change.</p><div id="guards"></div></div>
+  <div><h2>Change note</h2><p class="soft" style="margin-bottom:16px">Share this with the teams affected, or keep it in your change log.</p>
+    <textarea id="note" readonly aria-label="Change note"></textarea><div class="tools" style="margin-top:10px"><button id="copyNote" class="main">Copy note</button><button id="copyCsv">Copy results as CSV</button><button id="copyJson">Copy new triggers as JSON</button><span id="copied" role="status" class="small"></span></div></div>
+</div></section>
+
+<style>#own{border-top:1px solid var(--rule)}#own textarea{height:130px;margin:8px 0 10px;font-size:16px}#msg{font-weight:500;margin-top:12px}.lim{margin:0;padding-left:20px}.lim li{margin-bottom:8px}#health p+p{margin-top:8px}</style>
+<section id="own" class="band" data-view="test"><div class="in two">
+  <div><h2>Try your own triggers</h2>
+    <p class="soft">While signed in as an admin, open <code>yoursubdomain.zendesk.com/api/v2/triggers.json</code> and save the page. Files stay in this browser tab. Remove customer details from tickets first.</p>
+    <p style="margin-top:16px"><label for="fT">Triggers file</label><input id="fT" type="file" accept=".json,application/json"></p>
+    <p style="margin-top:12px"><label for="fK">Tickets file</label><input id="fK" type="file" accept=".json,application/json"></p>
+    <label for="paste" style="margin-top:14px">Or paste triggers or tickets as JSON</label><textarea id="paste" spellcheck="false"></textarea>
+    <div class="tools"><button id="load">Load pasted JSON</button><button id="sample">Go back to the practice companies</button></div><p id="msg" role="status"></p></div>
+  <div><h2>What this can and can't tell you</h2>
+    <ul class="lim">
+      <li>When a trigger updates a ticket, the list starts again from the top, and triggers that already fired are skipped. Zendesk works the same way.</li>
+      <li>"Conditions and actions" shows which ones are tested here. A trigger with any other condition is skipped and named in the trigger scan, so nothing is guessed.</li>
+      <li>Subject and comment rules match whole words. Zendesk’s help pages don’t say how it treats part of a word, so check those rules in Zendesk.</li>
+      <li>A tag condition with several tags counts as met when the ticket has at least one of them.</li>
+      <li>Automations, macros and webhooks aren't run. A pass covers only the tickets loaded here, so still test in a Zendesk sandbox.</li>
+    </ul></div>
+</div></section>
+
+<style>
+.gbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;margin:18px 0 6px}
+.gd h3{margin:26px 0 8px;font-size:18px}.gd details{border-top:1px solid var(--rule)}.gd details:last-child{border-bottom:1px solid var(--rule)}
+.gd summary{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 20px;gap:4px 18px;padding:12px 0;cursor:pointer;list-style:none;align-items:baseline}.gd summary::-webkit-details-marker{display:none}
+.gd summary b{font-weight:600}.gd summary::after{content:"+";font-size:20px;line-height:1;color:var(--teal);text-align:right}.gd [open] summary::after{content:"\2013"}
+.gx{background:var(--tint);padding:16px 18px;margin-bottom:14px}.gx dl{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:8px 16px;margin:0}.gx dt{font-weight:600}.gx dd{margin:0}
+.gx pre{margin:14px 0 10px;background:var(--field);border:1px solid var(--rule);padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#guide .two{margin-top:44px}#guide .two h3{margin-top:14px}
+@media(max-width:640px){.gd summary{grid-template-columns:minmax(0,1fr) 20px}.gd summary span{grid-column:1}.gd summary::after{grid-column:2;grid-row:1}.gx dl{grid-template-columns:minmax(0,1fr);gap:2px}.gx dd{margin-bottom:8px}.gbar{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="guide" class="band" data-view="guide" style="padding-top:20px"><div class="in">
+  <h2>Zendesk conditions and actions</h2><p class="soft" id="gNote" style="margin-top:10px"></p>
+  <div class="gbar"><input id="gq" type="search" placeholder="Search, for example: tags" aria-label="Search conditions and actions"><select id="gf" aria-label="Show"><option value="">Conditions and actions</option><option value="conditions">Conditions only</option><option value="actions">Actions only</option><option value="sim">Tested in this tool</option></select></div>
+  <div id="gl" class="gd"></div>
+  <div class="two"><div><h2>What changed lately</h2><div id="news"></div></div><div><h2>Limits to know</h2><ul class="lim" id="rules"></ul><h3>Zendesk’s own pages</h3><ul class="lim" id="links" style="margin-top:8px"></ul></div></div>
+</div></section>
+</main>
+<footer class="band small soft" style="padding-block:24px;border-top:1px solid var(--rule)"><div class="in">Built by Kim Joshua Guzman with Claude. <a href="https://www.linkedin.com/in/kimjoshg/">linkedin.com/in/kimjoshg</a>. An independent project, not made or endorsed by Zendesk.</div></footer>
+
+<script id="engine">
+// ---------- Simulator: no page code in here, so it can be tested on its own ----------
+const ORDER={status:['new','open','pending','hold','solved','closed'],priority:['','low','normal','high','urgent']};
+const PLAIN=['status','priority','type','group_id','brand_id','assignee_id','organization_id','via_id','locale_id','requester_id','ticket_form_id','custom_status_id','requester_role','recipient','current_via_id','satisfaction_score','ticket_is_public'];
+const COUNT=['reopens','replies','agent_stations','group_stations'];
+const FLAG=['comment_is_public','in_business_hours','attachment','cc'];
+const CAN_CHANGE=['status','type','priority','group_id','assignee_id','requester_id','organization_id','satisfaction_score','brand_id','ticket_form_id','custom_status_id'];
+// Zendesk names the "changed to" rule differently for brand and form than for other fields.
+const OWN_NAMES=['brand_id','ticket_form_id'];
+const CHANGE_OPS=['changed','value','value_previous','not_changed','not_value','not_value_previous'],CHANGE_OPS_2=['changed','changed_to','changed_from','not_changed','not_changed_to','not_changed_from'];
+const changeOps=f=>!CAN_CHANGE.includes(f)?[]:OWN_NAMES.includes(f)?CHANGE_OPS_2:CHANGE_OPS;
+const canDo=f=>/^notification_(user|group|webhook)$/.test(f)||['set_tags','current_tags','remove_tags'].includes(f)||isCustom(f)||['status','priority','type','group_id','brand_id','assignee_id','locale_id','ticket_form_id','custom_status_id','satisfaction_score'].includes(f);
+const isCustom=f=>/^(custom_fields|ticket_fields)_\d+$/.test(f);
+const list=v=>String(v??'').toLowerCase().split(/[\s,]+/).filter(Boolean);
+const words=s=>String(s).toLowerCase().match(/[\p{L}\p{N}_']+/gu)||[];
+const KNOWN_OPS={plain:['is','is_not'],rank:['is','is_not','less_than','greater_than'],tags:['includes','not_includes'],text:['includes','not_includes','is','is_not'],count:['is','less_than','greater_than']};
+
+function canTest(c){
+  const f=c.field;
+  if(f==='update_type'||FLAG.includes(f))return true;
+  if(COUNT.includes(f))return KNOWN_OPS.count.includes(c.operator);
+  if(f==='custom_status_id'&&/includes/.test(c.operator)||f==='recipient'&&!c.operator)return true;
+  if(changeOps(f).includes(c.operator))return true;
+  if(f==='current_tags')return KNOWN_OPS.tags.includes(c.operator);
+  if(f==='subject_includes_word'||f==='comment_includes_word')return KNOWN_OPS.text.includes(c.operator);
+  if(ORDER[f])return KNOWN_OPS.rank.includes(c.operator);
+  return (PLAIN.includes(f)||isCustom(f))&&KNOWN_OPS.plain.includes(c.operator);
+}
+const conds=t=>[...(t.conditions?.all||[]),...(t.conditions?.any||[])];
+const notRun=t=>(t.actions||[]).filter(a=>!canDo(a.field)).map(a=>a.field);
+const skipped=t=>conds(t).filter(c=>!canTest(c)).map(c=>c.field+' '+(c.operator||''));
+
+function meets(c,k){
+  const f=c.field,v=String(c.value??''),op=c.operator||'is';
+  if(f==='update_type')return (k.event||'Create').toLowerCase()===v.toLowerCase();
+  if(f==='current_tags'){const hit=list(v).some(x=>k.tags.includes(x));return op==='includes'?hit:!hit}
+  if(f==='subject_includes_word'||f==='comment_includes_word'){
+    // Comment text looks at the new comment. The subject counts too, but only on a new ticket.
+    const s=(f==='subject_includes_word'?k.subject:(k.body||'')+((k.event||'Create')==='Create'?' '+k.subject:'')).toLowerCase();
+    if(op==='is')return s.includes(v.toLowerCase());
+    if(op==='is_not')return !s.includes(v.toLowerCase());
+    const w=words(s),hit=list(v).some(x=>w.includes(x));return op==='includes'?hit:!hit;
+  }
+  if(f==='comment_is_public'){const p=k.pub;return v==='true'||v==='requester_can_see_comment'?p===true:v==='false'?p===false:p!=null}
+  if(f==='in_business_hours')return (k.hours!==false)===(v!=='false');
+  if(f==='attachment'||f==='cc')return !!k[f]===(v!=='false');
+  if(COUNT.includes(f)){const n=+k[f]||0,x=+v||0;return op==='is'?n===x:op==='less_than'?n<x:n>x}
+  const have=String((isCustom(f)?k.custom?.[f.replace(/\D/g,'')]:k[f])??'');
+  if(f==='custom_status_id'&&/includes/.test(op))return list(v).includes(have)===(op==='includes');
+  if(op==='is')return have===v;
+  if(op==='is_not')return have!==v;
+  if(changeOps(f).includes(op)){
+    const was=String(k.prev?.[f]??''),moved=was!==have,no=op.startsWith('not_'),o=op.replace('not_','');
+    const hit=o==='changed'?moved:o==='value'||o==='changed_to'?moved&&have===v:moved&&was===v;
+    return no?!hit:hit;
+  }
+  const o=ORDER[f];return op==='less_than'?o.indexOf(have)<o.indexOf(v):o.indexOf(have)>o.indexOf(v);
+}
+function matches(t,k){
+  const all=t.conditions?.all||[],any=t.conditions?.any||[];
+  return all.every(c=>meets(c,k))&&(!any.length||any.some(c=>meets(c,k)));
+}
+function act(t,k,mail){
+  const ch=[];
+  for(const a of t.actions||[]){
+    const f=a.field,v=a.value;
+    if(!canDo(f)){(ch.notRun=ch.notRun||[]).push(f);continue}
+    // Zendesk emails the requester only when the update includes a public comment.
+    if(f==='notification_user'&&/requester/.test(String(v))&&k.pub!==true){ch.held=true;continue}
+    if(/^notification_/.test(f)){mail.push({kind:f,to:String(Array.isArray(v)?v[0]:v),from:t.id});ch.sent=1;continue}
+    if(/tags$/.test(f)){
+      const was=k.tags.slice(),x=list(v);
+      k.tags=f==='set_tags'?x:f==='remove_tags'?was.filter(y=>!x.includes(y)):[...new Set([...was,...x])];
+      const plus=k.tags.filter(y=>!was.includes(y)),minus=was.filter(y=>!k.tags.includes(y));
+      if(plus.length||minus.length)ch.push({f:'tags',plus,minus});
+    }else if(PLAIN.includes(f)||isCustom(f)){
+      const nv=String(v??''),box=isCustom(f)?(k.custom=k.custom||{}):k,key=isCustom(f)?f.replace(/\D/g,''):f,was=String(box[key]??'');
+      if(was!==nv){box[key]=nv;ch.push({f,was,now:nv})}
+    }
+  }
+  return ch;
+}
+function run(triggers,ticket){
+  const k=JSON.parse(JSON.stringify(ticket)),mail=[],log=[],fired=new Set();
+  if(k.pub===undefined)k.pub=true;
+  k.ticket_is_public=k.ticket_is_public||'public';k.requester_role=k.requester_role||'end-user';
+  k.prev=(k.event||'Create')==='Create'?{}:{...ticket,...ticket.prev,prev:undefined};
+  const live=triggers.filter(t=>t.active!==false&&!skipped(t).length);
+  let again=true;
+  while(again){
+    again=false;
+    for(const t of live){
+      if(fired.has(t.id)||!matches(t,k))continue;
+      fired.add(t.id);
+      const n=mail.length,ch=act(t,k,mail);
+      log.push({id:t.id,title:t.title,ch,mail:mail.slice(n),held:!!ch.held,notRun:ch.notRun||[]});
+      if(ch.length){again=true;break}
+    }
+  }
+  return {k,mail,log};
+}
+function compare(a,b){
+  const d=[];
+  for(const f of ['group_id','priority','status','type','assignee_id','brand_id','satisfaction_score','ticket_form_id','custom_status_id','locale_id'])if(String(a.k[f]??'')!==String(b.k[f]??''))d.push({f,was:String(a.k[f]??''),now:String(b.k[f]??'')});
+  const ca=a.k.custom||{},cb=b.k.custom||{};
+  for(const i of new Set([...Object.keys(ca),...Object.keys(cb)]))if(String(ca[i]??'')!==String(cb[i]??''))d.push({f:'custom_fields_'+i,was:String(ca[i]??''),now:String(cb[i]??'')});
+  const plus=b.k.tags.filter(x=>!a.k.tags.includes(x)),minus=a.k.tags.filter(x=>!b.k.tags.includes(x));
+  if(plus.length||minus.length)d.push({f:'tags',plus,minus});
+  const cust=m=>m.filter(x=>x.kind==='notification_user'&&/requester/.test(x.to)).length;
+  const c=cust(b.mail)-cust(a.mail);if(c)d.push({f:'mail',n:c});
+  const o=(b.mail.length-a.mail.length)-c;if(o)d.push({f:'other',n:o});
+  return d;
+}
+function editsOf(cur,pro){
+  const e=[],byId=new Map(cur.map(t=>[t.id,t])),now=new Set(pro.map(t=>t.id)),core=t=>JSON.stringify([t.title,t.active!==false,t.conditions,t.actions]);
+  for(const t of pro){const o=byId.get(t.id);if(!o)e.push({kind:'added',t});else if(core(o)!==core(t))e.push({kind:'edited',t,o})}
+  for(const t of cur)if(!now.has(t.id))e.push({kind:'removed',t});
+  const a=cur.filter(t=>now.has(t.id)).map(t=>t.id),b=pro.filter(t=>byId.has(t.id)).map(t=>t.id);
+  if(a.join()!==b.join()){
+    const one=a.find(x=>a.filter(y=>y!==x).join()===b.filter(y=>y!==x).join());
+    e.push({kind:'moved',t:one!==undefined?pro.find(t=>t.id===one):null});
+  }
+  return e;
+}
+const sigOf=d=>JSON.stringify(d);
+function test(cur,pro,tickets,g,intended={}){
+  const rows=tickets.map(k=>{const a=run(cur,k),b=run(pro,k);return {k,a,b,d:compare(a,b)}});
+  const all=rows.filter(r=>r.d.length),edits=editsOf(cur,pro),checks=[];
+  all.forEach(r=>r.ok=intended[r.k.id]===sigOf(r.d));
+  const hit=all.filter(r=>!r.ok);
+  const gone=hit.filter(r=>g.protect.includes(r.a.k.group_id)&&r.a.k.group_id!==r.b.k.group_id);
+  if(g.protect.length)checks.push({id:'protect',ok:!gone.length,rows:gone});
+  if(g.tags){const x=hit.filter(r=>r.d.some(d=>d.f==='tags'&&d.minus.length));checks.push({id:'tags',ok:!x.length,rows:x})}
+  if(g.prio){const o=ORDER.priority,x=hit.filter(r=>o.indexOf(r.b.k.priority||'')<o.indexOf(r.a.k.priority||''));checks.push({id:'prio',ok:!x.length,rows:x})}
+  if(g.stat){const x=hit.filter(r=>r.d.some(d=>d.f==='status'));checks.push({id:'stat',ok:!x.length,rows:x})}
+  if(g.mail){const x=hit.filter(r=>r.d.some(d=>d.f==='mail'));checks.push({id:'mail',ok:!x.length,rows:x})}
+  if(g.fire){
+    const quiet=edits.filter(e=>(e.kind==='added'||e.kind==='edited')&&e.t.active!==false&&!rows.some(r=>r.b.log.some(l=>l.id===e.t.id))).map(e=>e.t);
+    checks.push({id:'fire',ok:!quiet.length,quiet});
+  }
+  checks.push({id:'max',ok:hit.length<=g.max,n:hit.length});
+  return {rows,hit:all,okayed:all.length-hit.length,edits,checks,fail:checks.filter(c=>!c.ok)};
+}
+// Tries small repairs to the edited triggers, reruns every ticket, and keeps only repairs that help.
+function suggest(cur,pro,tickets,g,intended,now){
+  if(!now.fail.length)return [];
+  const out=[],dup=()=>JSON.parse(JSON.stringify(pro));
+  const attempt=(kind,id,make,extra)=>{
+    const p=dup();if(make(p,p.find(t=>t.id===id))===false)return null;
+    const res=test(cur,p,tickets,{...g,fire:true},intended);
+    return res.fail.length<now.fail.length?{kind,id,pro:p,res,...extra}:null;
+  };
+  const addTags=t=>{let hit=false;(t.actions||[]).forEach(a=>{if(a.field==='set_tags'){a.field='current_tags';hit=true}});return hit};
+  const onlyFree=t=>{
+    if(!(t.actions||[]).some(a=>a.field==='group_id')||conds(t).some(c=>c.field==='group_id'))return false;
+    t.conditions=t.conditions||{};(t.conditions.all=t.conditions.all||[]).push({field:'group_id',operator:'is',value:''});
+  };
+  for(const e of now.edits){
+    if(!e.t||e.kind==='removed'||e.t.active===false)continue;
+    const id=e.t.id,at=pro.indexOf(e.t);
+    out.push(attempt('tags',id,(p,t)=>addTags(t)),attempt('free',id,(p,t)=>onlyFree(t)));
+    if(pro.length<=60&&tickets.length<=300){
+      let best=null;
+      for(let i=0;i<pro.length;i++){
+        if(i===at)continue;
+        const x=attempt('move',id,p=>{p.splice(i,0,...p.splice(at,1))},{pos:i+1});
+        if(x&&(!best||x.res.fail.length<best.res.fail.length||(x.res.fail.length===best.res.fail.length&&Math.abs(i-at)<Math.abs(best.pos-1-at))))best=x;
+      }
+      out.push(best);
+      if(!out.some(x=>x&&!x.res.fail.length)){
+        let both=null;
+        for(let i=0;i<pro.length;i++){
+          const x=attempt('both',id,(p,t)=>onlyFree(t)===false?false:void p.splice(i,0,...p.splice(at,1)),{pos:i+1});
+          if(x&&(!both||x.res.fail.length<both.res.fail.length))both=x;
+        }
+        out.push(both);
+      }
+    }
+  }
+  return out.filter(Boolean).sort((a,b)=>a.res.fail.length-b.res.fail.length).slice(0,3);
+}
+function revert(cur,pro,e){
+  let p=pro.slice();const i=p.indexOf(e.t);
+  if(e.kind==='added')p.splice(i,1);
+  else if(e.kind==='edited')p[i]=JSON.parse(JSON.stringify(e.o));
+  else if(e.kind==='removed'){const before=cur.slice(0,cur.indexOf(e.t)).reverse().find(t=>p.some(x=>x.id===t.id));p.splice(before?p.findIndex(x=>x.id===before.id)+1:0,0,JSON.parse(JSON.stringify(e.t)))}
+  else{const has=new Map(p.map(t=>[t.id,t])),order=cur.filter(t=>has.has(t.id)).map(t=>has.get(t.id)),old=new Set(order);let n=0;p=p.map(t=>old.has(t)?order[n++]:t)}
+  return p;
+}
+function scan(pro,rows){
+  const live=pro.filter(t=>t.active!==false),seen={},did={},out=[];
+  rows.forEach(r=>r.b.log.forEach(l=>{seen[l.id]=(seen[l.id]||0)+1;if(l.ch.length||l.mail.length)did[l.id]=1}));
+  const core=t=>JSON.stringify([t.conditions,t.actions]),first=new Map();
+  for(const t of live){
+    const twin=first.get(core(t));twin?out.push({t,k:'twin',twin}):first.set(core(t),t);
+    if(skipped(t).length)out.push({t,k:'skip'});
+    else if(!seen[t.id])out.push({t,k:'dead'});
+    else if(!did[t.id])out.push({t,k:'idle'});
+    if((t.actions||[]).some(a=>a.field==='set_tags'))out.push({t,k:'wipe'});
+    if(notRun(t).length)out.push({t,k:'part'});
+    const c=conds(t);
+    if((t.actions||[]).some(a=>a.field==='notification_user')&&!c.some(x=>x.field==='update_type'||x.field==='current_tags'&&x.operator==='not_includes'||changeOps(x.field).includes(x.operator)))out.push({t,k:'every'});
+  }
+  return {out,seen};
+}
+</script>
+
+<script id="sets">
+// Practice sets. Every company, trigger and ticket here is made up.
+const copy=x=>JSON.parse(JSON.stringify(x));
+const C=(field,operator,value)=>({field,operator,value}),A=(field,value)=>({field,value});
+const NEW=C('update_type','is','Create'),UPD=C('update_type','is','Change'),FREE=C('group_id','is','');
+const SUBJ=w=>C('subject_includes_word','includes',w),HAS=t=>C('current_tags','includes',t),NOT=t=>C('current_tags','not_includes',t),BRAND=b=>C('brand_id','is',String(b));
+const TEAM=g=>A('group_id',String(g)),PRI=p=>A('priority',p),TAG=t=>A('current_tags',t);
+const MAIL=(s,b='Thanks for writing to us.')=>A('notification_user',['requester_id',s,b]),ALERT=s=>A('notification_group',['group_id',s,'Please check this ticket.']);
+const T=(id,title,all,any,actions,active=true)=>({id,title,active,conditions:{all,any},actions});
+const REST=(id,name,g)=>T(id,'Send the rest to '+name,[NEW,FREE],[],[TEAM(g)]);
+const NORMAL=id=>T(id,'Set normal priority',[NEW,C('priority','is','')],[],[PRI('normal')]);
+const GOTIT=id=>T(id,'Email customer: we got your request',[NEW,NOT('no_autoreply')],[],[MAIL('We got your request')]);
+// A ticket row is [subject, brand, tags, extras]. Extras can hold any ticket field.
+const tickets=(rows,from)=>rows.map(([subject,b,tags,x],i)=>({id:from+i,subject,body:'',brand_id:String(b||1),tags:list(tags),priority:'',status:'new',type:'',group_id:'',event:'Create',...x}));
+const upd=(group_id,x={})=>({event:'Change',group_id:String(group_id),priority:'normal',status:'open',...x});
+// An example edits a copy of the set's triggers. "at" is the place a new trigger goes, counted from 0.
+const add=(a,t,at)=>{a.splice(at,0,t)},by=(a,id)=>a.find(t=>t.id===id),drop=(t,f)=>{t.conditions.all=t.conditions.all.filter(c=>c.field!==f)},wordsOf=t=>t.conditions.all.find(c=>c.field==='subject_includes_word');
+const CHECKS={tags:true,prio:true,stat:true,mail:true,fire:true};
+
+const SETS=[
+{id:'harbor',name:'Harbor Home',about:'an online furniture shop with a second brand in Australia',
+ groups:{101:'Frontline',102:'VIP Support',103:'Billing',104:'Returns',105:'AU Support',106:'Escalations'},brands:{1:'Harbor PH',2:'Harbor AU'},protect:['102','105'],max:10,
+ triggers:[
+  T(1,'Route VIP customers',[NEW,HAS('vip')],[],[TEAM(102),PRI('high')]),
+  T(2,'Route Australian brand',[NEW,BRAND(2),FREE],[],[TEAM(105),TAG('au_market')]),
+  T(3,'Route billing questions',[NEW,FREE,SUBJ('refund invoice charged payment receipt')],[],[TEAM(103),TAG('billing')]),
+  T(4,'Route returns',[NEW,FREE,SUBJ('return exchange damaged broken')],[],[TEAM(104),TAG('returns')]),
+  T(5,'Tag billing tickets (old)',[NEW,C('group_id','is','103')],[SUBJ('refund invoice'),SUBJ('charged payment')],[TAG('billing')]),
+  T(6,'Route fax requests',[NEW,FREE,SUBJ('fax')],[],[TEAM(101)]),
+  T(7,'Raise urgent words',[NEW,C('priority','less_than','urgent'),SUBJ('urgent asap emergency')],[],[PRI('urgent'),TAG('escalated')]),
+  REST(8,'Frontline',101),NORMAL(9),GOTIT(10),
+  T(11,'Alert team about urgent ticket',[C('priority','is','urgent'),NOT('urgent_alerted')],[],[ALERT('Urgent ticket'),TAG('urgent_alerted')]),
+  T(12,'Holiday notice 2024',[NEW],[],[TAG('holiday')],false)],
+ tickets:tickets([
+  ['Charged twice for order 20418',1,'vip'],['Refund for cancelled sofa order',1,'vip'],['Invoice shows the wrong company name',1,'vip'],['Payment failed but money was taken',1,'vip'],['Refund still not received',2,'vip'],
+  ['Where is my order 20377?',1,'vip'],['Change the delivery address, urgent',1,'vip'],['Can I use my voucher on bulk orders?',1,'vip'],['Sale price not showing in my cart',1,'vip'],
+  ['Refund for a missing lamp',2],['Charged in the wrong currency',2],['Need a tax invoice for order 31102',2],['Payment declined at checkout',2],['Delivery to Perth is late',2],['Do you ship to Tasmania?',2],['Broken leg on dining chair',2],['Promo code is not working',2],['Assembly guide for bookshelf',2],
+  ['Refund for wrong item'],['Charged after cancelling'],['Copy of my receipt please'],['Payment pending for two days'],['Return a rug that is too small'],['Exchange for a different colour'],['Mirror arrived damaged'],
+  ['Is the mattress warranty ten years?'],['Warranty claim for office chair'],['How do I register my guarantee?'],['Warranty card is missing'],['Order is late, need it asap'],['Tracking link does not work'],['Delayed delivery to Cebu'],['Store hours in Quezon City?'],['Discount for teachers?'],['Newsletter sale email went to spam',1,'no_autoreply'],['Gas smell from heater, emergency'],['Cannot reset my password'],
+  ['Re: Refund for cancelled table',1,'billing',upd(103)],['Re: Delivery booked for Monday',2,'au_market',upd(105)],['Re: Damaged shelf photos',1,'returns',upd(104,{priority:'high'})]],4101),
+ examples:[
+  {id:'billing',name:'Loosen the billing rule',why:'Catch more refund tickets',sel:3,edit:a=>drop(by(a,3),'group_id')},
+  {id:'warranty',name:'Route warranty claims',why:'Send them to Returns',sel:21,edit:a=>add(a,T(21,'Route warranty claims',[NEW,FREE,SUBJ('warranty guarantee')],[],[TEAM(104),TAG('warranty')]),4)},
+  {id:'late',name:'Route late deliveries',why:'Send them to Escalations',sel:22,edit:a=>add(a,T(22,'Route late deliveries',[NEW,FREE,SUBJ('late delayed tracking')],[],[TEAM(106)]),12)},
+  {id:'sale',name:'Label sale questions',why:'Add a promo tag',sel:23,edit:a=>add(a,T(23,'Label sale questions',[NEW,SUBJ('sale promo discount voucher')],[],[A('set_tags','promo')]),0)}]},
+
+{id:'lakbay',name:'Lakbay Air',about:'an airline where same-day travel comes first',
+ groups:{201:'Front Desk',202:'Same-Day Travel',203:'Refunds',204:'Baggage',205:'Group Bookings',206:'Gold Members'},brands:{1:'Lakbay Air',2:'Lakbay Holidays'},protect:['202','206'],max:6,
+ triggers:[
+  T(1,'Route same-day travel',[NEW,SUBJ('today tonight airport gate')],[],[TEAM(202),PRI('urgent')]),
+  T(2,'Route gold members',[NEW,HAS('member_gold'),FREE],[],[TEAM(206),PRI('high')]),
+  T(3,'Route refunds',[NEW,FREE,SUBJ('refund cancelled cancel voucher')],[],[TEAM(203),TAG('refund')]),
+  T(4,'Route baggage',[NEW,FREE,SUBJ('bag baggage luggage suitcase')],[],[TEAM(204),TAG('baggage')]),
+  T(5,'Route group bookings',[NEW,FREE,SUBJ('group party school')],[],[TEAM(205)]),
+  REST(6,'Front Desk',201),NORMAL(7),GOTIT(8),
+  T(9,'Alert duty manager',[C('priority','is','urgent'),NOT('duty_alerted')],[],[ALERT('Same-day problem'),TAG('duty_alerted')]),
+  T(10,'Raise reopened tickets',[UPD,C('reopens','greater_than','0'),C('priority','less_than','high')],[],[PRI('high')])],
+ tickets:tickets([
+  ['Missed my flight today'],['Stuck at the airport with no hotel'],['Bag left at the gate'],['Flight tonight, name is spelled wrong'],
+  ['Refund for cancelled flight to Davao',1,'member_gold'],['Extra bag for my trip',1,'member_gold'],['Upgrade with points',1,'member_gold'],['Lost suitcase in Iloilo',1,'member_gold'],
+  ['Refund for a cancelled flight'],['Voucher expired'],['Cancel one passenger only'],['Suitcase arrived with a crack'],['Baggage allowance for a baby'],['Luggage fee charged at counter'],['School trip for 40 students'],['Do I need a visa for Taiwan?'],['Passport expires next month'],['Can I bring my cat?'],['Flight time changed again'],['Seat map is not loading'],['Holiday package to Palawan',2],['Flight and hotel dates do not match',2],
+  ['Re: Refund still missing',1,'refund',upd(203,{reopens:1})],['Re: Bag was found, thanks',1,'baggage',upd(204)]],5101),
+ examples:[
+  {id:'visa',name:'Answer visa questions first',why:'High priority at the Front Desk',sel:21,edit:a=>add(a,T(21,'Flag visa questions',[NEW,FREE,SUBJ('visa passport')],[],[TEAM(201),PRI('high'),TAG('travel_docs')]),5)},
+  {id:'bags',name:'Speed up lost bags',why:'All bag tickets to Baggage',sel:4,edit:a=>drop(by(a,4),'group_id')},
+  {id:'flight',name:'Treat flight tickets as urgent',why:'Add "flight" to the same-day rule',sel:1,edit:a=>{wordsOf(by(a,1)).value+=' flight'}}]},
+
+{id:'perlas',name:'Perlas Wallet',about:'an e-wallet that must catch fraud quickly',
+ groups:{301:'Support',302:'Fraud',303:'Verification',304:'Disputes',305:'Merchant Care'},brands:{1:'Perlas Personal',2:'Perlas Business'},protect:['302','305'],max:4,
+ triggers:[
+  T(1,'Route fraud words',[NEW,SUBJ('fraud hacked stolen unauthorized scam')],[],[TEAM(302),PRI('urgent'),TAG('fraud')]),
+  T(2,'Route business accounts',[NEW,BRAND(2),FREE],[],[TEAM(305)]),
+  T(3,'Route verification',[NEW,FREE,SUBJ('verify verification selfie id')],[],[TEAM(303)]),
+  T(4,'Route disputes',[NEW,FREE,SUBJ('dispute twice reversal chargeback')],[],[TEAM(304)]),
+  REST(5,'Support',301),NORMAL(6),
+  T(7,'Offer survey when solved',[UPD,C('status','value','solved'),NOT('fraud survey_sent')],[],[A('satisfaction_score','offered'),TAG('survey_sent')]),
+  GOTIT(8),
+  T(9,'Alert fraud lead',[HAS('fraud'),NOT('lead_alerted')],[],[ALERT('Possible fraud'),TAG('lead_alerted')])],
+ tickets:tickets([
+  ['Unauthorized transfer from my wallet'],['My phone was stolen'],['Account hacked last night'],['Seller scam on marketplace'],
+  ['Payout is missing',2],['Lost card for company account',2],['Add another cashier',2],['QR code will not print',2],
+  ['Verification keeps failing'],['Selfie rejected three times'],['Which ID can I use?'],['Billed twice for load'],['Dispute a store payment'],['Lost card, please block it'],['Card did not arrive'],['Lost my PIN'],['Cash in is not showing'],['Raise my wallet limit'],['Refund from online store'],['Refund took too long'],
+  ['Re: Limit raised',1,'',upd(301,{status:'solved',prev:{status:'open'}})],['Re: Thanks again!',1,'survey_sent',upd(301,{status:'solved'})],['Re: Still checking your ID',1,'',upd(303)],['Re: Transfer returned',1,'fraud lead_alerted',upd(302,{status:'solved',prev:{status:'open'},priority:'urgent'})],['Re: Waiting for store reply',1,'',upd(304,{status:'pending'})]],6101),
+ examples:[
+  {id:'lost',name:'Fast-track lost cards',why:'Send card tickets to Fraud',sel:21,edit:a=>add(a,T(21,'Fast-track lost cards',[NEW,SUBJ('card')],[],[TEAM(302),PRI('high')]),1)},
+  {id:'survey',name:'Send more surveys',why:'Drop the "solved" condition',sel:7,edit:a=>drop(by(a,7),'status')},
+  {id:'refundtag',name:'Label refund questions',why:'Tag them for a report',sel:22,edit:a=>add(a,T(22,'Label refund questions',[NEW,SUBJ('refund')],[],[TAG('refund_question')]),5)}]},
+
+{id:'paperplane',name:'Paperplane App',about:'project software with paid support plans',
+ groups:{401:'Support',402:'Engineering',403:'Billing',404:'Enterprise',405:'Success'},brands:{1:'Paperplane'},protect:['404'],max:5,
+ triggers:[
+  T(1,'Route enterprise plans',[NEW,HAS('plan_enterprise')],[],[TEAM(404),PRI('high')]),
+  T(2,'Route bug reports',[NEW,FREE,SUBJ('error bug crash broken 500')],[],[TEAM(402),A('type','problem')]),
+  T(3,'Route billing',[NEW,FREE,SUBJ('invoice billing upgrade downgrade refund')],[],[TEAM(403)]),
+  REST(4,'Support',401),NORMAL(5),GOTIT(6),
+  T(7,'Email customer: we are closed',[NEW,C('in_business_hours','is','false')],[],[MAIL('We are closed right now'),TAG('after_hours')]),
+  T(8,'Raise reopened tickets',[UPD,C('reopens','greater_than','0'),C('priority','less_than','high')],[],[PRI('high')]),
+  T(9,'Email customer: engineers are on it',[UPD,C('group_id','value','402')],[],[MAIL('Our engineers are looking at this')])],
+ tickets:tickets([
+  ['Error 500 when saving a board',1,'plan_enterprise'],['Site feels slow today',1,'plan_enterprise'],['Invoice needs a PO number',1,'plan_enterprise'],['Set up single sign-on',1,'plan_enterprise'],
+  ['Error when I export to CSV'],['App crash on Android'],['Broken link in the welcome email'],['Search bug with accents'],['Upgrade to the team plan'],['Downgrade my plan'],['Cancel my account'],['Refund for last month'],['Invoice has an old address'],['How do I share a board?'],['Where are archived tasks?'],['Dark mode?'],['Import from a spreadsheet',1,'',{hours:false}],['Forgot my login email',1,'',{hours:false}],['Page is slow at night',1,'',{hours:false}],
+  ['Re: Export still fails',1,'',upd(402,{reopens:2})],['Re: Sending this to engineering',1,'',upd(402,{prev:{group_id:'401'}})],['Re: More logs attached',1,'',upd(402)],['Re: Internal: check the invoice',1,'',upd(403,{pub:false})]],7101),
+ examples:[
+  {id:'churn',name:'Save customers who may leave',why:'Send cancel and downgrade to Success',sel:21,edit:a=>add(a,T(21,'Route customers who may leave',[NEW,FREE,SUBJ('cancel downgrade')],[],[TEAM(405),PRI('high')]),2)},
+  {id:'outage',name:'Catch slow-site reports',why:'Widen the bug rule',sel:2,edit:a=>{drop(by(a,2),'group_id');wordsOf(by(a,2)).value+=' slow'}},
+  {id:'closed',name:'Always say when we are open',why:'Remove the business hours condition',sel:7,edit:a=>drop(by(a,7),'in_business_hours')}]},
+
+{id:'arcade',name:'Arcade Nova',about:'a game studio with two games and a safety team',
+ groups:{501:'Player Support',502:'Bug Reports',503:'Purchases',504:'Player Safety',505:'Creators'},brands:{1:'Star Orchard',2:'Dungeon Post'},protect:['504','505'],max:5,
+ triggers:[
+  T(1,'Route safety reports',[NEW,SUBJ('threat harassment abuse bully')],[],[TEAM(504),PRI('urgent'),TAG('safety')]),
+  T(2,'Route creators',[NEW,HAS('creator'),FREE],[],[TEAM(505)]),
+  T(3,'Route purchases',[NEW,FREE,SUBJ('refund purchase gems charged')],[],[TEAM(503)]),
+  T(4,'Route bug reports',[NEW,FREE,SUBJ('bug crash crashed freeze lag stuck')],[],[TEAM(502),A('type','problem')]),
+  REST(5,'Player Support',501),NORMAL(6),
+  T(7,'Email player: we got your request',[NEW,NOT('safety')],[],[MAIL('We got your message')]),
+  T(8,'Alert safety lead',[HAS('safety'),NOT('safety_alerted')],[],[ALERT('Safety report'),TAG('safety_alerted')]),
+  T(9,'Open when the player replies',[UPD,C('status','is','pending'),C('comment_is_public','is','true')],[],[A('status','open')])],
+ tickets:tickets([
+  ['Threat in guild chat'],['Player keeps sending abuse',2],['Creator code shows zero',1,'creator'],['Gems for my giveaway',2,'creator'],['Beta key for a stream',1,'creator beta'],
+  ['Refund for double purchase'],['Gems missing after crash'],['Charged but no gems',2],['Purchase stuck on loading'],['Game crash on level 12'],['Lag every evening',2],['Stuck in the tutorial'],['Cannot link my account'],['Lost progress after update',2],['Name change request'],['Beta feedback: new map',1,'beta'],['Beta feedback: controls',2,'beta no_marketing'],['When is the next event?'],
+  ['Re: Here is my receipt',1,'',upd(503,{status:'pending'})],['Re: Internal: asked the dev team',1,'',upd(502,{status:'pending',pub:false})],['Re: Internal: waiting for logs',2,'',upd(502,{status:'pending',pub:false})]],8101),
+ examples:[
+  {id:'crash',name:'Check crashes before refunds',why:'Move the bug rule up',sel:4,edit:a=>add(a,a.splice(3,1)[0],2)},
+  {id:'reopen',name:'Open on any reply',why:'Remove the public comment condition',sel:9,edit:a=>drop(by(a,9),'comment_is_public')},
+  {id:'beta',name:'Label beta players',why:'Tag their feedback',sel:21,edit:a=>add(a,T(21,'Label beta players',[NEW,HAS('beta')],[],[A('set_tags','beta_feedback')]),0)}]},
+
+{id:'bayani',name:'Bayani Works IT',about:'an internal IT desk for employees',
+ groups:{601:'Service Desk',602:'Access',603:'Devices',604:'Security',605:'HR Systems'},brands:{1:'Bayani Works'},protect:['603','604'],max:6,
+ triggers:[
+  T(1,'Route security reports',[NEW,SUBJ('phishing malware breach suspicious')],[],[TEAM(604),PRI('urgent'),TAG('security')]),
+  T(2,'Route offboarding',[NEW,FREE,SUBJ('offboarding resignation leaver')],[],[TEAM(602),PRI('high'),TAG('offboarding')]),
+  T(3,'Route access requests',[NEW,FREE,SUBJ('access password login permission')],[],[TEAM(602)]),
+  T(4,'Route devices',[NEW,FREE,SUBJ('laptop phone monitor printer vpn')],[],[TEAM(603)]),
+  REST(5,'Service Desk',601),NORMAL(6),
+  T(7,'Hold access until approved',[NEW,SUBJ('access permission'),NOT('approved')],[],[A('status','pending'),TAG('needs_approval')]),
+  T(8,'Open once approved',[UPD,HAS('approved'),C('status','is','pending')],[],[A('status','open'),A('remove_tags','needs_approval')]),
+  GOTIT(9),
+  T(10,'Alert security team',[HAS('security'),NOT('sec_alerted')],[],[ALERT('Security report'),TAG('sec_alerted')])],
+ tickets:tickets([
+  ['Suspicious email from the CEO'],['Possible phishing link clicked'],['Offboarding: last day is Friday'],['Resignation of a team lead'],['Need access to the finance folder'],['Access to the CRM, manager agreed',1,'approved'],['Login code never arrives'],['Password reset for payroll'],['New laptop for designer'],['New monitor for the front desk'],['Printer jam on floor 3'],['VPN drops every hour'],['VPN on a new phone'],['Onboarding: new analyst on Monday'],['Onboarding kit for interns'],['Book a meeting room screen'],['Wi-Fi is weak in the pantry'],['Payslip page is blank'],
+  ['Re: Approved by manager',1,'needs_approval approved',upd(602,{status:'pending'})],['Re: Laptop delivered',1,'',upd(603)]],9101),
+ examples:[
+  {id:'onboard',name:'Send onboarding to Access',why:'Watch the word "new"',sel:21,edit:a=>add(a,T(21,'Route onboarding',[NEW,FREE,SUBJ('onboarding new')],[],[TEAM(602),TAG('onboarding')]),2)},
+  {id:'vpn',name:'Move VPN tickets to Access',why:'Intended, so approve each one',sel:3,edit:a=>{wordsOf(by(a,3)).value+=' vpn';wordsOf(by(a,4)).value='laptop phone monitor printer'}},
+  {id:'leaver',name:'Make offboarding urgent',why:'Accounts must close the same day',sel:2,edit:a=>{by(a,2).actions[1].value='urgent'}}]}
+];
+const setBy=id=>SETS.find(s=>s.id===id)||SETS[0];
+const exampleOf=(s,x)=>{const a=copy(s.triggers);x.edit(a);return a};
+const guardsOf=s=>({...CHECKS,protect:[...s.protect],max:s.max});
+</script>
+
+<script id="learn-data">
+// Lessons. Each one starts with a trigger list that has a real mistake in it, and goals the simulator checks.
+const team=(id,g,name)=>({id,say:`goes to ${name}`,ok:r=>r.k.group_id===String(g),got:r=>'team:'+(r.k.group_id||'')});
+const level=(id,p)=>({id,say:p?`gets ${p} priority`:'keeps an empty priority',ok:r=>(r.k.priority||'')===p,got:r=>'priority:'+(r.k.priority||'')});
+const mails=(id,n)=>({id,say:n?`sends the customer ${n===1?'one email':n+' emails'}`:'sends the customer no email',ok:r=>toCustomer(r)===n,got:r=>'mail:'+toCustomer(r)});
+const alerts=(id,n)=>({id,say:n?'alerts the team once':'sends no new alert',ok:r=>toTeam(r)===n,got:r=>'alert:'+toTeam(r)});
+const tagged=(id,...t)=>({id,say:`ends up with ${t.join(' and ')}`,ok:r=>t.every(x=>r.k.tags.includes(x)),got:r=>'tags:'+r.k.tags.join(' ')});
+const state=(id,s)=>({id,say:s==='pending'?'stays pending':`becomes ${s}`,ok:r=>r.k.status===s,got:r=>'status:'+r.k.status});
+const toCustomer=r=>r.mail.filter(m=>m.kind==='notification_user').length,toTeam=r=>r.mail.filter(m=>m.kind==='notification_group').length;
+
+const LESSONS=[
+{id:'created',name:'Created or updated',
+ idea:['A ticket trigger runs right after a ticket is created or updated. If you don\u2019t say which one you mean, it can run on both, every time.','Almost every trigger should start with "Ticket is created" or "Ticket is updated".'],
+ task:'Customers complain that they get "We got your request" after every reply. Send it only for new tickets.',
+ hint:'Add a condition under "All of these must be true". Set it to "Ticket is" and "created".',
+ sel:1,triggers:[T(1,'Email customer: we got your request',[C('status','is_not','solved')],[],[MAIL('We got your request')])],
+ tickets:tickets([['My lamp has not arrived'],['Re: Any news on my lamp?',1,'',upd(101)]],11),
+ want:[mails(11,1),mails(12,0)],
+ answer:a=>by(a,1).conditions.all.unshift(copy(NEW)),
+ why:'With "Ticket is created", later replies no longer match, so the customer hears from this trigger once.'},
+{id:'allany',name:'All and any',
+ idea:['Conditions sit in two lists. Everything in the "all" list must be true. From the "any" list, one match is enough.','When both lists have conditions, the ticket needs every "all" condition plus at least one from "any".'],
+ task:'Payment tickets and refund tickets should both get high priority. Right now neither does.',
+ hint:'No subject here has both words. Remove one or both subject conditions from "all" and put them under "at least one of these".',
+ sel:1,triggers:[T(1,'Raise money problems',[NEW,SUBJ('payment'),SUBJ('refund')],[],[PRI('high')])],
+ tickets:tickets([['Payment failed at checkout'],['Refund for a returned chair'],['What are your opening hours?']],21),
+ want:[level(21,'high'),level(22,'high'),level(23,'')],
+ answer:a=>{const t=by(a,1);t.conditions.any=t.conditions.all.splice(1)},
+ why:'"Ticket is created" stays in "all", and the two subjects move to "any". A ticket now needs only one of the words.'},
+{id:'order',name:'Order in the list',
+ idea:['Triggers are checked from top to bottom, so an early one can decide what a later one sees.','Put specific rules near the top. A rule that catches everything left over belongs after them.'],
+ task:'Refund tickets should go to Billing and damaged items to Returns. Everything lands in Frontline instead.',
+ hint:'"Send the rest to Frontline" gives every ticket a team before the other rules look at it. Drag it to the bottom.',
+ sel:1,triggers:[REST(1,'Frontline',101),T(2,'Route refunds',[NEW,FREE,SUBJ('refund')],[],[TEAM(103)]),T(3,'Route damaged items',[NEW,FREE,SUBJ('damaged')],[],[TEAM(104)])],
+ tickets:tickets([['Refund please'],['Table arrived damaged'],['Do you sell curtains?']],31),
+ want:[team(31,103,'Billing'),team(32,104,'Returns'),team(33,101,'Frontline')],
+ answer:a=>a.push(a.shift()),
+ why:'Billing and Returns now get the first look. Frontline picks up only what they leave.'},
+{id:'guard',name:'Protect a team',
+ idea:['A later trigger can overwrite what an earlier one set. That is how a VIP ticket ends up in the wrong queue.','Adding "Team is not set" makes a routing rule leave tickets alone when they already have a home.'],
+ task:'VIP tickets must stay with VIP Support, even when they ask about a refund.',
+ hint:'Open "Route refunds" and add the condition "Team is No team".',
+ sel:2,triggers:[T(1,'Route VIP customers',[NEW,HAS('vip')],[],[TEAM(102)]),T(2,'Route refunds',[NEW,SUBJ('refund')],[],[TEAM(103)])],
+ tickets:tickets([['Refund for my sofa',1,'vip'],['Refund for a lamp'],['Question about my order',1,'vip']],41),
+ want:[team(41,102,'VIP Support'),team(42,103,'Billing'),team(43,102,'VIP Support')],
+ answer:a=>by(a,2).conditions.all.push(copy(FREE)),
+ why:'The VIP rule sets the team first, so the refund rule no longer matches that ticket.'},
+{id:'tags',name:'Add tags or set tags',
+ idea:['"Add tags" keeps what is already there. "Set tags" replaces every tag on the ticket with yours.','Tags often carry the customer\u2019s plan or language, and tag-backed custom fields. Wiping them can break other triggers and reports.'],
+ task:'Label sale questions with the promo tag, without losing the tags the ticket already has.',
+ hint:'In the "Then do this" part, change "Replace all tags with" to "Add tags".',
+ sel:1,triggers:[T(1,'Label sale questions',[NEW,SUBJ('sale promo')],[],[A('set_tags','promo')])],
+ tickets:tickets([['Sale price is missing',1,'vip english'],['Promo code expired',1,'wholesale']],51),
+ want:[tagged(51,'vip','english','promo'),tagged(52,'wholesale','promo')],
+ answer:a=>by(a,1).actions[0].field='current_tags',
+ why:'Both tickets keep their old tags and gain the new one.'},
+{id:'changed',name:'Is, or changed to',
+ idea:['"Status is Solved" is true for as long as the ticket is solved. "Status changed to Solved" is true only on the update that solved it.','Use "changed to" when something should happen at that moment, such as a survey or a handover email.'],
+ task:'Email the customer when the ticket gets solved. Don\u2019t email again when someone updates a ticket that was already solved.',
+ hint:'Open the status condition and change "is" to "changed to".',
+ sel:1,triggers:[T(1,'Email customer: your request is solved',[UPD,C('status','is','solved')],[],[MAIL('Your request is solved')])],
+ tickets:tickets([['Re: Lamp replaced',1,'',upd(101,{status:'solved',prev:{status:'open'}})],['Re: Thank you!',1,'',upd(101,{status:'solved'})]],61),
+ want:[mails(61,1),mails(62,0)],
+ answer:a=>by(a,1).conditions.all[1].operator='value',
+ why:'The second ticket was solved before this update, so nothing changed and no email goes out.'},
+{id:'repeat',name:'Stop repeat alerts',
+ idea:['A trigger that watches a lasting state, such as "Priority is Urgent", matches again on every update.','The usual fix is a marker tag. The trigger adds the tag when it fires, and checks that the tag isn\u2019t there yet.'],
+ task:'Alert the team once per urgent ticket. Ticket 72 was already alerted and carries the tag urgent_alerted.',
+ hint:'You need two edits: the condition "Tags includes none of urgent_alerted", and the action "Add tags urgent_alerted".',
+ sel:1,triggers:[T(1,'Alert team about urgent ticket',[C('priority','is','urgent')],[],[ALERT('Urgent ticket')])],
+ tickets:tickets([['Gas smell from heater',1,'',{priority:'urgent'}],['Re: Any update?',1,'urgent_alerted',upd(106,{priority:'urgent'})]],71),
+ want:[alerts(71,1),tagged(71,'urgent_alerted'),alerts(72,0)],
+ answer:a=>{const t=by(a,1);t.conditions.all.push(NOT('urgent_alerted'));t.actions.push(TAG('urgent_alerted'))},
+ why:'The first alert leaves a tag behind, and that tag blocks the next one.'},
+{id:'public',name:'Public and private comments',
+ idea:['Internal notes are updates too. A trigger that should react to a customer-facing reply has to check that the comment is public.','Zendesk follows the same idea for email: a trigger emails the requester only when the update includes a public comment.'],
+ task:'Reopen a pending ticket when there is a public reply, but leave it pending when an agent only adds an internal note.',
+ hint:'Add the condition "Comment is public".',
+ sel:1,triggers:[T(1,'Open when there is a reply',[UPD,C('status','is','pending')],[],[A('status','open')])],
+ tickets:tickets([['Re: Here is my receipt',1,'',upd(103,{status:'pending'})],['Re: Internal: asked the warehouse',1,'',upd(104,{status:'pending',pub:false})]],81),
+ want:[state(81,'open'),state(82,'pending')],
+ answer:a=>by(a,1).conditions.all.push(C('comment_is_public','is','true')),
+ why:'The internal note no longer matches, so that ticket stays pending.'},
+{id:'phrase',name:'Words or a phrase',
+ idea:['"Contains at least one of these words" treats a space as a gap between words, so "gift card" means gift or card.','When the words only matter together, use "contains the phrase". In Zendesk it is called "contains the following string".'],
+ task:'Only gift card tickets should go to Billing. ID cards and gift wrap are landing there too.',
+ hint:'Change the subject condition from "includes any of" to "contains the phrase".',
+ sel:1,triggers:[T(1,'Route gift cards',[NEW,FREE,SUBJ('gift card')],[],[TEAM(103)]),REST(2,'Frontline',101)],
+ tickets:tickets([['My gift card is empty'],['Do you need my ID card?'],['Can you gift wrap a vase?']],91),
+ want:[team(91,103,'Billing'),team(92,101,'Frontline'),team(93,101,'Frontline')],
+ answer:a=>by(a,1).conditions.all[2].operator='is',
+ why:'The phrase has to appear exactly as written, so single matches stop counting.'},
+{id:'build',name:'Build one yourself',
+ idea:['Now put it together: when it runs, what it matches, what it protects and where it sits in the list.'],
+ task:'Send new tickets about late or delayed orders to Escalations with high priority. VIP tickets stay with VIP Support.',
+ hint:'Choose "Add trigger". Use "Ticket is created", "Team is No team" and "Subject includes any of late delayed". Set the team and the priority, then move it above "Send the rest to Frontline".',
+ sel:1,triggers:[T(1,'Route VIP customers',[NEW,HAS('vip')],[],[TEAM(102),PRI('urgent')]),REST(2,'Frontline',101)],
+ tickets:tickets([['Order is late'],['Delivery delayed again'],['My order is late',1,'vip'],['Do you sell curtains?'],['Re: It came late but thanks',1,'',upd(101)]],111),
+ want:[team(111,106,'Escalations'),level(112,'high'),team(113,102,'VIP Support'),level(113,'urgent'),team(114,101,'Frontline'),level(115,'normal')],
+ answer:a=>add(a,T(3,'Route late orders',[NEW,FREE,SUBJ('late delayed')],[],[TEAM(106),PRI('high')]),1),
+ why:'It runs only on new tickets, skips anything that already has a team, and gets its turn before the catch-all.'}
+];
+
+const QUIZ=[
+ {q:'A trigger has no "Ticket is" condition. When can it run?',a:['Only when a ticket is created','On every create and every update','Only when an agent replies'],ok:1,why:'Without that condition, a trigger is checked on creates and updates alike.'},
+ {q:'Trigger 5 changes a ticket. What does Zendesk do next?',a:['Starts again from the top, skipping triggers that already fired','Carries on with trigger 6','Stops until the next update'],ok:0,why:'A change restarts the list. Triggers that already fired don\u2019t fire again in that round.'},
+ {q:'A ticket has the tags vip and english. An action sets tags to promo. What is left?',a:['vip, english and promo','vip and promo','Only promo'],ok:2,why:'"Set tags" replaces them all. "Add tags" would have kept the others.'},
+ {q:'The "all" list has two conditions and the "any" list has three. When does the trigger match?',a:['When all five are true','When both "all" conditions and at least one "any" condition are true','When any one of the five is true'],ok:1,why:'Everything in "all" has to be true, and one match from "any" is enough.'},
+ {q:'An agent adds an internal note. A matching trigger emails the requester. Does the email go out?',a:['Yes, to the requester only','Yes, but without the note','No, the update has no public comment'],ok:2,why:'The user email action sends only when the update includes a public comment.'},
+ {q:'Which condition fits a survey that should go out once, when a ticket gets solved?',a:['Status changed to Solved','Status is Solved','Status is not Open'],ok:0,why:'"Changed to" is true only on the update that solved the ticket.'},
+ {q:'You need to email customers who have waited 48 hours. What should you use?',a:['A trigger with a time condition','An automation','A macro'],ok:1,why:'"Hours since" conditions belong to automations. Triggers react to creates and updates.'},
+ {q:'You add a new trigger. Where does it go in the list?',a:['First','Next to the triggers with a similar name','Last'],ok:2,why:'New triggers go to the end, so routing rules often need to move above the catch-all.'},
+ {q:'A trigger fired but changed nothing. What does the ticket\u2019s event log show?',a:['Nothing for that trigger','An error','A skipped trigger'],ok:0,why:'The event log records only triggers that made a net change to the ticket.'},
+ {q:'A closed ticket gets an old tag that a trigger looks for. Can the trigger still change it?',a:['Yes, if it is active','No, triggers don\u2019t run on closed tickets','Only if an admin runs it'],ok:1,why:'Ticket triggers don\u2019t run on closed tickets.'}
+];
+
+// Guide to conditions and actions. "ops" is what you can choose, "f" is the name used in the API and in exports.
+const RANK='Is, is not, less than, greater than, changed, changed to, changed from, and their opposites',SAME='Is, is not, changed, changed to, changed from, and their opposites',YES='Yes or no',COUNTS='Is, less than, greater than',WORD='Contains at least one of the words, contains none of the words, contains the string, does not contain the string';
+const GUIDE={checked:'December 2026',
+conditions:[
+ ['When it runs',[
+  ['Ticket','update_type','Created, updated','Whether the ticket was just created or just updated. Use one of them in nearly every trigger.',{note:'For AI agent tickets, "created" fires only when the ticket is passed to a human.',ex:NEW}],
+  ['Within business hours?','in_business_hours',YES,'Whether it is inside your support hours right now.',{plan:'Not on Team. Business hours must be turned on.',ex:{field:'in_business_hours',value:'false'}}],
+  ['On a holiday?','',YES,'Whether today is a holiday in your schedule.',{plan:'Not on Team.',note:'Can\u2019t be combined with "Within business hours?".'}],
+  ['Within (schedule)','','A schedule','Whether it is inside the hours of one chosen schedule.',{plan:'Enterprise.'}]]],
+ ['Ticket details',[
+  ['Status or status category','status',RANK,'New, open, pending, on-hold, solved or closed, from lowest to highest.',{ex:C('status','value','solved')}],
+  ['Ticket status','custom_status_id','Contains at least one of, contains none of','Your own statuses, such as "Waiting for courier". The API uses the ID of each status.',{sim:'part'}],
+  ['Priority','priority',RANK,'Low, normal, high or urgent, from lowest to highest.',{ex:C('priority','less_than','urgent')}],
+  ['Type','type',SAME,'Question, incident, problem or task.',{ex:C('type','is','incident')}],
+  ['Tags','current_tags','Contains at least one of, contains none of','Tags on the ticket, separated by spaces. There is no "contains all", so add one condition per tag for that.',{ex:HAS('vip')}],
+  ['Form','ticket_form_id',SAME,'Which ticket form was used.',{plan:'Suite Growth and up, or Support Enterprise.',ex:C('ticket_form_id','is','FORM_ID')}],
+  ['Custom fields','custom_fields_{id}','Depends on the field','Any custom ticket field. Swap {id} for the number of the field.',{test:'custom_fields_1',sim:'part',ex:C('custom_fields_FIELD_ID','is','warranty')}],
+  ['Privacy','ticket_is_public','Public, private','Whether the ticket has public comments.',{ex:C('ticket_is_public','is','public')}],
+  ['Due date','','Dates','The due date of a task ticket.',{}],
+  ['Number of incidents','','Counts','How many incidents are linked to a problem ticket.',{}],
+  ['Reopens','reopens',COUNTS,'How many times a solved ticket went back to open.',{plan:'Not on Team.',ex:C('reopens','greater_than','1')}]]],
+ ['Words and comments',[
+  ['Subject text','subject_includes_word',WORD,'Words in the subject line. Capital letters don\u2019t matter. Put spaces, not commas, between words.',{ex:SUBJ('refund invoice')}],
+  ['Comment text','comment_includes_word',WORD,'Words in the new comment. On a new ticket, the subject is checked too. Earlier comments are never checked.',{ex:C('comment_includes_word','is','gift card')}],
+  ['Comment','comment_is_public','Public, private, present, present and requester can see','What kind of comment came with this update.',{ex:{field:'comment_is_public',value:'true'}}],
+  ['Attachment','attachment',YES,'Whether the comment has a file.',{ex:{field:'attachment',value:'true'}}]]],
+ ['Teams and people',[
+  ['Group','group_id',SAME,'The team that owns the ticket. "Is" with an empty value means no team yet.',{ex:C('group_id','is','GROUP_ID')}],
+  ['Assignee','assignee_id',SAME,'The agent who owns the ticket.',{ex:C('assignee_id','is','')}],
+  ['Requester','requester_id',SAME,'The person who asked for help.',{ex:C('requester_id','is','USER_ID')}],
+  ['Requester role','requester_role','Agent, admin, end user','Useful for treating tickets from colleagues differently.',{ex:C('requester_role','is','end-user')}],
+  ['Organization','organization_id',SAME,'The customer\u2019s organization.',{ex:C('organization_id','is','ORG_ID')}],
+  ['Requester and organization fields','user.custom_fields.{key}','Is, is not, present, includes, and more','Custom fields on the customer. For the organization, use organization.custom_fields.{key}.',{}],
+  ['CC','cc',YES,'Whether anyone is copied on the ticket.',{ex:{field:'cc',value:'true'}}],
+  ['Agent replies','replies',COUNTS,'How many public replies agents have sent.',{plan:'Not on Team.',ex:C('replies','greater_than','3')}],
+  ['Assignee stations','agent_stations',COUNTS,'How many agents the ticket has passed through.',{plan:'Not on Team.',ex:C('agent_stations','greater_than','2')}],
+  ['Group stations','group_stations',COUNTS,'How many teams the ticket has passed through.',{plan:'Not on Team.',ex:C('group_stations','greater_than','2')}],
+  ['Satisfaction','satisfaction_score',RANK,'The rating the customer gave.',{plan:'Not on Team.',ex:C('satisfaction_score','value','bad')}]]],
+ ['Where it came from',[
+  ['Brand','brand_id',SAME,'Which of your brands got the ticket.',{plan:'Not on Team.',note:'The API uses changed_to and changed_from here, where most fields use value and value_previous.',ex:C('brand_id','is','BRAND_ID')}],
+  ['Channel','via_id','Is, is not','How the ticket was first created, such as email or web form.',{ex:C('via_id','is','4')}],
+  ['Update via','current_via_id','Is, is not','How this update arrived.',{ex:C('current_via_id','is','4')}],
+  ['Received at','recipient','A support address','The support address the customer wrote to.',{ex:{field:'recipient',value:'help@example.com'}}],
+  ['Side conversation','','Created, closed, replied to, reopened','What just happened in a side conversation.',{plan:'Not on Team.'}],
+  ['Messaging session','','Ended reason, state, transcript','How a messaging conversation ended.',{}]]],
+ ['AI signals',[
+  ['Intent, language, sentiment','','A value, plus how confident the AI is','What the AI thinks the ticket is about, its language and its mood.',{plan:'Copilot add-on.',note:'These don\u2019t work together with "Ticket is created". The ticket has to exist before it can be read.'}]]]],
+actions:[
+ ['Change the ticket',[
+  ['Group','group_id','A team','Sends the ticket to a team.',{ex:TEAM('GROUP_ID')}],
+  ['Assignee','assignee_id','An agent, current user, or empty','Gives the ticket to an agent. An empty value removes the assignee.',{ex:A('assignee_id','current_user')}],
+  ['Priority','priority','Low, normal, high, urgent','Sets the priority.',{ex:PRI('high')}],
+  ['Status category','status','New to closed','Sets the status.',{ex:A('status','open')}],
+  ['Ticket status','custom_status_id','One of your statuses','Sets a custom status by its ID.',{ex:A('custom_status_id','STATUS_ID')}],
+  ['Type','type','Question, incident, problem, task','Sets the ticket type.',{ex:A('type','problem')}],
+  ['Form','ticket_form_id','A form','Changes the ticket form.',{ex:A('ticket_form_id','FORM_ID')}],
+  ['Brand','brand_id','A brand','Moves the ticket to another brand.',{ex:A('brand_id','BRAND_ID')}],
+  ['Custom fields','custom_fields_{id}','Depends on the field','Fills in a custom ticket field.',{test:'custom_fields_1',ex:A('custom_fields_FIELD_ID','warranty')}],
+  ['Set schedule','','A schedule','Picks the support hours the ticket follows.',{plan:'Enterprise.'}]]],
+ ['Tags',[
+  ['Add tags','current_tags','Tags with spaces between','Adds tags and keeps the old ones.',{ex:TAG('billing')}],
+  ['Remove tags','remove_tags','Tags with spaces between','Takes off the tags you list.',{ex:A('remove_tags','needs_approval')}],
+  ['Set tags','set_tags','Tags with spaces between','Replaces every tag on the ticket, including tags from ticket fields.',{note:'Most of the time you want "Add tags".',ex:A('set_tags','promo')}]]],
+ ['Tell someone',[
+  ['User email','notification_user','Person, subject, message','Emails the requester, the assignee or another user.',{note:'Emails to the requester go out only when the update includes a public comment.',ex:MAIL('We got your request','Hi {{ticket.requester.first_name}}, thanks for writing.')}],
+  ['Group email','notification_group','Team, subject, message','Emails everyone in a team.',{ex:ALERT('Urgent ticket')}],
+  ['Active webhook','notification_webhook','Webhook, message body','Sends data to another system.',{ex:A('notification_webhook',['WEBHOOK_ID','{"ticket":"{{ticket.id}}"}'])}],
+  ['External target','notification_target','Target, message','An older way to send data out. New work should use a webhook.',{ex:A('notification_target',['TARGET_ID','{{ticket.title}}'])}],
+  ['Autoreply','','A public comment','Adds a public comment to the ticket.',{note:'Place it before any notification action in the same trigger.'}],
+  ['Internal note','','A private comment','Adds a note only your team can see.',{}],
+  ['Slack, text, X post','','Depends on the channel','Sends a message through a connected channel.',{}],
+  ['Autoreply with articles','','A person, subject, message','Suggested help center articles by email.',{note:'Zendesk lists this as no longer available from 10 December 2026. Replace it if a trigger still uses it.'}]]],
+ ['Work with others',[
+  ['Add follower','follower','An agent','Keeps an agent updated on the ticket.',{ex:A('follower','USER_ID')}],
+  ['Add CC','cc','A person','Copies someone on the ticket.',{note:'An older action.'}],
+  ['Side conversation','','Email or child ticket','Starts a side conversation with another team or a partner.',{plan:'Not on Team.'}],
+  ['Share ticket with','share_ticket','A sharing agreement','Shares the ticket with another Zendesk account.',{note:'Needs a sharing agreement first.'}],
+  ['Add, set or remove skills','add_skills','Skills and their level','Changes which skills an agent needs to get this ticket. The API also has set_skills and remove_skills.',{plan:'Professional and up, with omnichannel routing.'}]]],
+ ['Finish and tidy up',[
+  ['Satisfaction','satisfaction_score','Offered to requester','Offers the customer a satisfaction survey.',{ex:A('satisfaction_score','offered')}],
+  ['Messaging session','','End the session','Ends a messaging conversation.',{note:'Can\u2019t share a trigger with "Set routing channel".'}],
+  ['Redact','','What to remove','Removes private details from the ticket.',{plan:'Advanced Data Privacy add-on.'}]]]],
+news:[
+ ['API tokens end on 30 April 2027','No new ones can be made since 27 October 2026. Scripts that read or change triggers need OAuth instead.','https://support.zendesk.com/hc/en-us/articles/10851263566234','Read the announcement'],
+ ['Autoreply with articles is being retired','Zendesk\u2019s help page gives 10 December 2026 as the end date. Check your triggers for this action.','https://support.zendesk.com/hc/en-us/articles/4408846786714','How to turn it off'],
+ ['AI conditions need an existing ticket','Intent, language and sentiment don\u2019t work with "Ticket is created".','https://support.zendesk.com/hc/en-us/articles/4408893545882','See all conditions and actions']],
+rules:['You can have up to 7,000 active ticket triggers.','Each one must be smaller than 65 KB.','They don\u2019t run on closed tickets or on AI agent tickets.','New triggers are active and go to the end of the list.','The event log shows only triggers that changed the ticket.','"Hours since" conditions are for automations and views, not triggers.'],
+links:[['How triggers work','https://support.zendesk.com/hc/en-us/articles/4408822236058'],['Creating ticket triggers','https://support.zendesk.com/hc/en-us/articles/4408886797466'],['Conditions and actions, as admins see them','https://support.zendesk.com/hc/en-us/articles/4408893545882'],['Condition names in the API','https://developer.zendesk.com/documentation/ticketing/reference-guides/conditions-reference/'],['Action names in the API','https://developer.zendesk.com/documentation/ticketing/reference-guides/actions-reference/']]};
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='trigger-tester-1';
+const base=()=>({sel:1,ex:'',own:false,all:false,q:'',f:'',okd:{},draft:null});
+const fresh=(id='harbor')=>{const s=setBy(id),x=s.examples[0];return {...base(),set:s.id,cur:copy(s.triggers),pro:exampleOf(s,x),tix:copy(s.tickets),g:guardsOf(s),sel:x.sel,ex:x.id}};
+const lessonOf=id=>LESSONS.find(l=>l.id===id)||LESSONS[0];
+const freshLesson=id=>{const l=lessonOf(id);return {...base(),set:'harbor',lesson:l.id,cur:copy(l.triggers),pro:copy(l.triggers),tix:copy(l.tickets),g:{protect:[],max:999},sel:l.sel,all:true,tip:''}};
+// The tester and the lessons each keep their own triggers. S is the one on screen.
+let P={view:'test',done:{},quiz:{}},W={test:fresh(),learn:freshLesson()},H={test:[[],[]],learn:[[],[]]};
+let S=W.test,R,Z,undo=[],redo=[],open=new Set();
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s,plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const group=v=>v===''?'No team':(!S.own&&setBy(S.set).groups[v])||'Team '+v,brand=v=>(!S.own&&setBy(S.set).brands[v])||'Brand '+v;
+const FIELD={status:'Status',priority:'Priority',type:'Type',group_id:'Team',brand_id:'Brand',assignee_id:'Assignee',organization_id:'Organization',via_id:'Channel ID',locale_id:'Language ID',current_tags:'Tags',update_type:'Ticket is',subject_includes_word:'Subject',comment_includes_word:'Comment text',comment_is_public:'Comment is',ticket_is_public:'Ticket privacy',in_business_hours:'Within business hours',attachment:'Has an attachment',cc:'Has a CC',reopens:'Reopens',replies:'Agent replies',agent_stations:'Assignee stations',group_stations:'Group stations',satisfaction_score:'Satisfaction',requester_id:'Requester ID',requester_role:'Requester role',ticket_form_id:'Form ID',custom_status_id:'Custom status ID',recipient:'Received at'};
+const OPS={is:'is',is_not:'is not',less_than:'is lower than',greater_than:'is higher than',includes:'includes any of',not_includes:'includes none of',changed:'changed',value:'changed to',value_previous:'changed from',not_changed:'did not change',not_value:'did not change to',not_value_previous:'did not change from',changed_to:'changed to',changed_from:'changed from',not_changed_to:'did not change to',not_changed_from:'did not change from'},TEXTOP={is:'contains the phrase',is_not:'does not contain the phrase'};
+const ACT={group_id:'Set team',priority:'Set priority',status:'Set status',type:'Set type',assignee_id:'Set assignee ID',current_tags:'Add tags',remove_tags:'Remove tags',set_tags:'Replace all tags with',notification_user:'Email a person',notification_group:'Email a team',notification_webhook:'Call a webhook',satisfaction_score:'Offer a survey',ticket_form_id:'Set form ID',custom_status_id:'Set custom status ID'};
+const noOp=f=>f==='update_type'||FLAG.includes(f),noVal=c=>/^(not_)?changed$/.test(c.operator);
+const fname=f=>FIELD[f]||(isCustom(f)?'Custom field '+f.replace(/\D/g,''):f);
+const val=(f,v)=>f==='group_id'?(String(v??'')?group(String(v)):'not set'):f==='brand_id'?brand(v):enumOf(f)&&f!=='brand_id'&&!/^(status|priority|type)$/.test(f)?(enumOf(f)[v]??String(v)):String(v??'')===''?'empty':/^(status|priority|type)$/.test(f)?cap(String(v)):String(v);
+const isText=f=>/_includes_word$/.test(f);
+const sayC=c=>noOp(c.field)?`${fname(c.field)}${/ is$/.test(fname(c.field))?'':':'} ${val(c.field,String(c.value))}`:noVal(c)?`${fname(c.field)} ${OPS[c.operator]}`:`${fname(c.field)} ${isText(c.field)&&TEXTOP[c.operator]||OPS[c.operator]||c.operator} ${isText(c.field)?`"${c.value}"`:val(c.field,c.value)}`;
+const who=t=>/requester/.test(t)?'the customer':t==='group_id'?'the ticket\u2019s team':t==='assignee_id'?'the assignee':t;
+const sayA=a=>/^notification_webhook/.test(a.field)?'Call a webhook':/^notification_/.test(a.field)?'Email '+who(String(Array.isArray(a.value)?a.value[0]:a.value)):!canDo(a.field)?`Use "${a.field}"`:a.field==='satisfaction_score'?'Offer a satisfaction survey':`${ACT[a.field]||'Set '+fname(a.field)} ${val(a.field,a.value)}`;
+const plain=t=>{const a=(t.conditions?.all||[]).map(sayC),y=(t.conditions?.any||[]).map(sayC),low=x=>x[0].toLowerCase()+x.slice(1);return `When ${[a.map(low).join(' and '),y.length?(y.length>1?'either ':'')+y.map(low).join(' or '):''].filter(Boolean).join(', and ')||'any ticket is created or updated'}, then ${(t.actions||[]).map(sayA).map(low).join(' and ')||'do nothing'}.`};
+const sayD=d=>d.f==='tags'?[d.plus.length&&'added '+d.plus.join(', '),d.minus.length&&'lost '+d.minus.join(', ')].filter(Boolean).map(x=>'Tags '+x).join('; '):d.f==='mail'?(d.n>0?`${plural(d.n,'extra customer email')}`:`${plural(-d.n,'customer email')} no longer sent`):d.f==='other'?(d.n>0?plural(d.n,'extra team alert'):`${plural(-d.n,'team alert')} no longer sent`):`${fname(d.f)}: ${val(d.f,d.was)} to ${val(d.f,d.now)}`;
+
+const snap=()=>({pro:JSON.stringify(S.pro),tix:S.tix,okd:S.okd,sel:S.sel,ex:S.ex,cur:S.cur,set:S.set,g:S.g});
+function change(fn,ex=''){undo.push(snap());if(undo.length>60)undo.shift();redo=[];fn();S.ex=ex;paint()}
+function step(from,to){const u=from.pop();if(!u)return;to.push(snap());Object.assign(S,u,{pro:JSON.parse(u.pro)},u.set===S.set?{g:S.g}:{});paint()}
+function paint(){
+  const act=document.activeElement?.id;
+  R=test(S.cur,S.pro,S.tix,S.g,S.okd);Z=scan(S.pro,R.rows);
+  views();if(P.view==='guide')return save();
+  if(S.lesson){lesson();if(P.quizOn)return save()}else{verdict();fixes();scanBox();guards();note()}
+  rows();editor();mine();
+  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;$('reset').disabled=!R.edits.length;
+  $('setPick').innerHTML=(S.own?'<option value="" selected>Your own files</option>':'')+SETS.map(s=>`<option value="${s.id}"${!S.own&&s.id===S.set?' selected':''}>${s.name}</option>`).join('');
+  $('examples').innerHTML=S.own||S.lesson?'':setBy(S.set).examples.map(e=>`<button id="ex-${e.id}" aria-pressed="${S.ex===e.id}"><b>${e.name}</b><span>${e.why}</span></button>`).join('');
+  $('sampleNote').textContent=S.own?'You are testing your own files.':`${setBy(S.set).name} is ${setBy(S.set).about}. It and its tickets are made up.`;
+  if(act&&document.activeElement?.id!==act)$(act)?.focus({preventScroll:true});
+  save();
+}
+function save(){try{if(!W.test.own)localStorage.setItem(KEY,JSON.stringify({...W.test,all:false,q:'',f:''}));localStorage.setItem(KEY+'-learn',JSON.stringify({P,learn:{...W.learn,q:'',f:''}}))}catch{}}
+function views(){
+  document.querySelectorAll('[data-view]').forEach(x=>x.hidden=!x.dataset.view.split(' ').includes(P.view)||(P.view==='learn'&&P.quizOn&&/^(tickets|edit)$/.test(x.id)));
+  document.querySelectorAll('#views button').forEach(b=>b.dataset.v===P.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  // While learning, the triggers come first and the tickets show the result.
+  const t=$('tickets'),e=$('edit'),first=P.view==='learn'?e:t,next=first===e?t:e;
+  if(first.compareDocumentPosition(next)&2)next.before(first);
+  $('tixNote').textContent=S.lesson?'Open a ticket to see which triggers fired and in what order.':'Open a ticket to see which triggers fired and in what order, or to approve its change.';
+}
+function go(v){
+  if(drag)endDrag(false);ticketForm(null);H[S.lesson?'learn':'test']=[undo,redo];P.view=v;
+  if(v!=='guide'){S=W[v];[undo,redo]=H[v];open.clear();$('q').value=S.q;$('find').value=S.f}
+  paint();if(v==='guide')guide();
+}
+const GOT={team:v=>'Now it goes to '+(v?group(v):'no team'),priority:v=>`Now it ${v?'has '+v+' priority':'has no priority'}`,mail:v=>`Now ${v==='0'?'no email goes out':plural(+v,'email')+' would go out'}`,alert:v=>`Now ${v==='0'?'nobody is alerted':'the team is alerted'}`,tags:v=>'Now the tags are '+(v||'empty'),status:v=>'Now it is '+v};
+function lesson(){
+  const l=lessonOf(S.lesson),n=LESSONS.indexOf(l),res=Object.fromEntries(R.rows.map(r=>[r.k.id,r.b])),goals=l.want.map(w=>({w,ok:w.ok(res[w.id]),got:w.got(res[w.id])})),left=goals.filter(g=>!g.ok).length,score=Object.keys(P.quiz).filter(i=>P.quiz[i]===QUIZ[i].ok).length;
+  if(left)S.shown=0;else if(!S.shown)P.done[l.id]=1;
+  const d=LESSONS.filter(x=>P.done[x.id]).length;
+  $('done').textContent=d?`${d} of ${LESSONS.length} lessons solved`:`${LESSONS.length} short lessons`;
+  $('lessons').innerHTML=LESSONS.map(x=>`<li><button id="l-${x.id}" data-l="${x.id}" aria-current="${!P.quizOn&&x===l}">${x.name}<span>${P.done[x.id]?'Solved':''}</span></button></li>`).join('')+`<li><button id="l-quiz" data-l="quiz" aria-current="${!!P.quizOn}">Quick quiz<span>${Object.keys(P.quiz).length?`${score} of ${QUIZ.length}`:''}</span></button></li>`;
+  $('task').hidden=!!P.quizOn;
+  if(P.quizOn){
+    const n=Object.keys(P.quiz).length;
+    $('lesson').innerHTML=`<h2>Quick quiz</h2><p>${n<QUIZ.length?`${QUIZ.length} questions. You see the reason after each answer.`:`You got ${score} of ${QUIZ.length} right.`}</p>`+QUIZ.map((q,i)=>{const got=P.quiz[i],on=got!==undefined;return `<div class="qz"><h3>${esc(q.q)}</h3>${q.a.map((a,j)=>`<button id="q-${i}-${j}" data-q="${i}" data-a="${j}" class="${on&&j===q.ok?'yes':on&&j===got?'bad':''}"${on?' disabled':''}>${esc(a)}</button>`).join('')}${on?`<p id="w-${i}" tabindex="-1"><b style="font-weight:600">${got===q.ok?'Right.':'Not quite.'}</b> ${esc(q.why)}</p>`:''}</div>`}).join('')+(n?'<button id="again">Start the quiz again</button>':'');
+    return;
+  }
+  $('lesson').innerHTML=`<h2>${l.name}</h2>${l.idea.map(p=>`<p>${esc(p)}</p>`).join('')}`;
+  const t=$('task');t.className=left?'':'pass';
+  t.innerHTML=`<h3>${left?'Your task':S.shown?'This is one way to do it':'Solved'}</h3><p>${esc(left?l.task:l.why)}</p><ul>${goals.map(g=>`<li class="${g.ok?'':'no'}"><b>${g.ok?'Done':'To do'}</b><span>\u201c${esc(S.tix.find(k=>k.id===g.w.id).subject)}\u201d ${esc(g.w.say)}</span>${g.ok?'':`<small>${esc(GOT[g.got.split(':')[0]](g.got.slice(g.got.indexOf(':')+1)))}</small>`}</li>`).join('')}</ul>${S.tip&&left?`<p class="tip">${esc(l.hint)}</p>`:''}<div class="tools" style="margin-top:14px">${left?`${S.tip?'':'<button id="tk-tip">Show a hint</button>'}<button id="tk-show">Show the answer</button>`:`<button id="tk-next">${n+1<LESSONS.length?'Next: '+LESSONS[n+1].name:'Take the quiz'}</button>`}<button id="tk-reset"${R.edits.length?'':' disabled'}>Start this lesson again</button></div>`;
+  $('now').className=left?'':'pass';
+  $('now').innerHTML=`<b>${left?'Not solved yet':'Solved'}</b><span>${goals.length-left} of ${goals.length} goals done</span><a href="#task">See the task</a>`;
+}
+function openLesson(id){P.quizOn=id==='quiz';if(!P.quizOn&&id!==S.lesson){S=W.learn=freshLesson(id);undo=[];redo=[];open.clear();$('q').value=$('find').value=''}paint();$('lesson').scrollIntoView({block:'nearest'})}
+$('lessons').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openLesson(b.dataset.l)};
+$('lesson').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='again'){P.quiz={};paint();$('q-0-0').focus();return}P.quiz[b.dataset.q]=+b.dataset.a;paint();$('w-'+b.dataset.q)?.focus({preventScroll:true})};
+$('task').onclick=e=>{const id=e.target.closest('button')?.id,l=lessonOf(S.lesson),n=LESSONS.indexOf(l);
+  if(id==='tk-tip'){S.tip=1;paint();$('tk-show').focus()}
+  else if(id==='tk-show'){S.shown=!P.done[l.id];change(()=>{S.pro=copy(l.triggers);l.answer(S.pro);S.sel=S.pro.find(t=>!l.triggers.some(x=>x.id===t.id))?.id??l.sel})}
+  else if(id==='tk-reset'){S.shown=0;change(()=>{S.pro=copy(l.triggers);S.sel=l.sel})}
+  else if(id==='tk-next'){openLesson(LESSONS[n+1]?.id||'quiz');$('learn').scrollIntoView()}};
+$('views').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+$('setPick').onchange=e=>{const id=e.target.value;if(!id)return;open.clear();ticketForm(null);$('q').value=$('find').value='';if(S.own){S=W.test=fresh(id);undo=[];redo=[];paint()}else change(()=>{const n=fresh(id);Object.assign(S,n)},setBy(id).examples[0].id)};
+// ---------- Guide ----------
+let ROWS;
+function guide(){
+  const q=$('gq').value.trim().toLowerCase(),f=$('gf').value;ROWS=[];
+  const sim=(k,[,n,,,x])=>!n?'no':x.sim||((k==='conditions'?x.ex&&canTest({operator:'is',...x.ex}):canDo(x.test||n))?'yes':'no');
+  $('gNote').textContent=`Open one to see its choices, its name in the API and an example to copy. Checked against Zendesk\u2019s help pages in ${GUIDE.checked}.`;
+  $('gl').innerHTML=['conditions','actions'].filter(k=>f===''||f==='sim'||f===k).map(k=>{
+    const part=GUIDE[k].map(([g,rows])=>{const x=rows.filter(r=>(!q||[g,r[0],r[1],r[2],r[3],r[4].plan,r[4].note].join(' ').toLowerCase().includes(q))&&(f!=='sim'||sim(k,r)!=='no'));return !x.length?'':`<h3>${g}</h3>`+x.map(r=>{const [n,api,ops,say,o]=r,i=ROWS.push(o.ex)-1,s=sim(k,r);return `<details><summary><b>${esc(n)}</b><span>${esc(say)}</span></summary><div class="gx"><dl><dt>Choices</dt><dd>${esc(ops)}</dd>${api?`<dt>API name</dt><dd><code>${esc(api)}</code></dd>`:''}${o.plan?`<dt>Plan</dt><dd>${esc(o.plan)}</dd>`:''}${o.note?`<dt>Good to know</dt><dd>${esc(o.note)}</dd>`:''}<dt>In this tool</dt><dd>${s==='yes'?'Tested':s==='part'?'Partly tested. You can use "is" and "is not" with an ID or a value.':k==='conditions'?'Not tested. Triggers that use it are skipped.':'Not run. The rest of the trigger still is.'}</dd></dl>${o.ex?`<pre id="ex-${i}">${esc(JSON.stringify(o.ex,null,1).replace(/\n\s*/g,' '))}</pre><button data-cp="${i}">Copy example</button>`:''}</div></details>`}).join('')}).join('');
+    return part&&`<h2 style="margin-top:30px">${k==='conditions'?'Conditions':'Actions'}</h2>`+part}).join('')||'<p class="none" style="margin-top:16px">Nothing matches that search.</p>';
+}
+$('gq').oninput=$('gf').onchange=guide;
+$('gl').onclick=async e=>{const b=e.target.closest('[data-cp]');if(!b)return;try{await navigator.clipboard.writeText(JSON.stringify(ROWS[b.dataset.cp]));b.textContent='Copied'}catch{getSelection().selectAllChildren($('ex-'+b.dataset.cp));b.textContent='Selected. Press Ctrl+C.'}setTimeout(()=>b.textContent='Copy example',4000)};
+const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+$('news').innerHTML=GUIDE.news.map(([h,p,u,t])=>`<h3>${h}</h3><p style="margin-top:4px">${p} ${ext(u,t)}.</p>`).join('');
+$('rules').innerHTML=GUIDE.rules.map(x=>`<li>${x}</li>`).join('');$('rules').style.marginTop='14px';$('links').innerHTML=GUIDE.links.map(([t,u])=>`<li>${ext(u,t)}</li>`).join('');
+const LABEL={protect:r=>[`Tickets stay with ${S.g.protect.map(group).join(' and ')}`,r=>plural(r.rows.length,'ticket')+' would leave'],tags:()=>['No ticket loses a tag',r=>plural(r.rows.length,'ticket')+' would lose tags'],stat:()=>['Statuses stay the same',r=>plural(r.rows.length,'ticket')+' would get a different status'],prio:()=>['No priority drops',r=>plural(r.rows.length,'ticket')+' would drop'],mail:()=>['Customer emails stay the same',r=>plural(r.rows.length,'ticket')+' would send more or fewer'],fire:()=>['New and edited triggers fire at least once',r=>r.quiet.map(t=>t.title).join(', ')+' never fires here'],max:()=>[`At most ${S.g.max} tickets change`,r=>r.n+' would change']};
+function verdict(){
+  const v=$('verdict'),n=R.hit.length,m=S.tix.length,f=R.fail.length,e=R.edits.length;
+  v.className='band '+(!e?'':f?'fail':'pass');
+  $('head').textContent=!e?'No change to test yet':f?'Don\u2019t save this change yet':'Every check passes';
+  $('say').textContent=!e?'Pick an example above, or edit a trigger below.':n?`${n} of ${plural(m,'ticket')} would end up different${R.okayed?` (${R.okayed} approved)`:''}${f?`, and ${plural(f,'check')} ${f===1?'fails':'fail'}`:', all within your checks'}.`:`None of the ${plural(m,'ticket')} would end up different${f?', so this change may do nothing':''}.`;
+  $('checks').innerHTML=R.checks.map(c=>{const [a,b]=LABEL[c.id](c);return `<li class="${c.ok?'':'no'}"><b>${c.ok?'Pass':'Fail'}</b><span>${esc(a)}</span>${c.ok?'':`<small>${esc(b(c))}</small>`}</li>`}).join('');
+  $('now').className=!e?'':f?'fail':'pass';
+  $('now').innerHTML=`<b>${!e?'No edits yet':f?'Not safe yet':'Every check passes'}</b><span>${plural(n,'ticket')} would change${R.okayed?`, ${R.okayed} approved`:''}${f?`, ${plural(f,'check')} ${f===1?'fails':'fail'}`:''}</span><a href="#verdict">See results</a>`;
+  flow();
+}
+let FX=[];
+const fixText={tags:t=>[`Add tags instead of replacing them in "${t}"`],free:t=>[`Only run "${t}" when no team is set`],move:(t,x)=>[`Move "${t}" to position ${x.pos}`],both:(t,x)=>[`Only run "${t}" when no team is set, and move it to position ${x.pos}`]};
+function fixes(){
+  FX=suggest(S.cur,S.pro,S.tix,S.g,S.okd,R);
+  $('fixes').innerHTML=!R.fail.length?'':FX.length?'<h3>Fixes to try</h3>'+FX.map((x,i)=>{const n=x.res.hit.length,f=x.res.fail.length;return `<button data-fix="${i}" id="fix-${i}"><b>${esc(fixText[x.kind](S.pro.find(t=>t.id===x.id).title,x)[0])}</b><span>${f?`${plural(f,'check')} would still fail`:'Every check would pass'}, and ${n?plural(n,'ticket')+' would change':'no ticket would change'}.</span></button>`}).join(''):'<p style="font-size:15px">No simple fix found. Edit the trigger below, or approve a ticket\u2019s change if you meant it.</p>';
+}
+function mine(){
+  $('mine').innerHTML=R.edits.length?`<h3>Your edits</h3><ul>${R.edits.map((e,i)=>`<li><span>${esc(editText(e))}</span><button id="rv-${i}" data-rv="${i}">Revert</button></li>`).join('')}</ul>`:'';
+}
+const SCAN={twin:x=>`Exact copy of "${x.twin.title}"`,skip:x=>'Can\u2019t be tested here: '+skipped(x.t).join(', '),dead:()=>'Never fires on these tickets',idle:()=>'Fires, but never changes anything',wipe:()=>'Replaces every tag a ticket already has',part:x=>'Not run here: '+notRun(x.t).join(', '),every:()=>'May email again on later updates'};
+function scanBox(){
+  $('scan').innerHTML='<h3>Trigger scan</h3>'+(Z.out.length?'<ul>'+Z.out.map((x,i)=>`<li><button id="sc-${i}" data-go="${esc(x.t.id)}">${esc(x.t.title)}<span>${esc(SCAN[x.k](x))}</span></button></li>`).join('')+'</ul>':'<p class="soft">Nothing to clean up. Every active trigger does something on these tickets.</p>');
+}
+function flow(){
+  const svg=$('flow'),W=svg.clientWidth;if(!W||!R)return;
+  const L={},Rt={},link={};
+  for(const r of R.rows){const a=r.a.k.group_id||'',b=r.b.k.group_id||'';L[a]=(L[a]||0)+1;Rt[b]=(Rt[b]||0)+1;const k=a+'|'+b;link[k]=(link[k]||0)+1}
+  const ids=[...new Set([...Object.keys(L),...Object.keys(Rt)])].sort((a,b)=>(L[b]||0)-(L[a]||0)||a.localeCompare(b));
+  const rowsH=ids.map(i=>Math.max(L[i]||0,Rt[i]||0)),tot=rowsH.reduce((a,b)=>a+b,0)||1,gap=12,H=Math.max(300,ids.length*36),u=Math.max(1,(H-gap*ids.length)/tot),pad=Math.min(150,W*.34),lx=pad,rx=W-pad;
+  let y=4;const top={},lo={},ro={};ids.forEach((i,n)=>{top[i]=y;lo[i]=ro[i]=y;y+=Math.max(rowsH[n]*u,20)+gap});
+  svg.setAttribute('height',y);svg.setAttribute('viewBox',`0 0 ${W} ${y}`);
+  let still='',move='';
+  for(const a of ids)for(const b of [a,...ids.filter(x=>x!==a)]){const n=link[a+'|'+b];if(!n)continue;const h=n*u,y1=lo[a],y2=ro[b],mx=(lx+rx)/2;lo[a]+=h;ro[b]+=h;
+    const p=`<path d="M${lx+8} ${y1}C${mx} ${y1} ${mx} ${y2} ${rx-8} ${y2}V${y2+h}C${mx} ${y2+h} ${mx} ${y1+h} ${lx+8} ${y1+h}Z" fill="${a===b?'#fff':'var(--gold)'}" opacity="${a===b?.28:.92}"><title>${esc(plural(n,'ticket')+': '+(a===b?'stays in '+group(a):group(a)+' to '+group(b)))}</title></path>`;a===b?still+=p:move+=p}
+  const node=(i,n,x,t,an)=>n?`<rect x="${x}" y="${top[i]}" width="8" height="${n*u}" fill="#fff"/><text x="${t}" y="${top[i]+Math.max(n*u,20)/2+5}" text-anchor="${an}">${esc(group(i))} ${n}</text>`:'';
+  svg.innerHTML=still+move+ids.map(i=>node(i,L[i],lx,lx-8,'end')+node(i,Rt[i],rx-8,rx+8,'start')).join('');
+  const mv=Object.entries(link).filter(([k])=>k.split('|')[0]!==k.split('|')[1]).map(([k,n])=>{const [a,b]=k.split('|');return `${n} from ${group(a)} to ${group(b)}`});
+  svg.setAttribute('aria-label',mv.length?'Tickets switching teams: '+mv.join('; '):'No ticket switches teams');
+}
+function trace(x){return x.log.length?'<ol>'+x.log.map(l=>`<li>${esc(l.title)}<span>${esc([...l.ch.map(sayD),...(l.held?['Email not sent, because this update has no public comment']:[]),...(l.notRun||[]).map(f=>`"${f}" is not run here`),...l.mail.map(m=>m.kind==='notification_webhook'?'Webhook called':'Emails '+who(m.to))].join('. ')||'Fired, but nothing changed')}</span></li>`).join('')+'</ol>':'<p>No trigger fired.</p>'}
+function rows(){
+  const q=S.q.toLowerCase(),bad=new Set(R.fail.flatMap(c=>c.rows||[]).map(r=>r.k.id));
+  let x=(S.all?R.rows:R.hit).filter(r=>!q||(r.k.id+' '+r.k.subject+' '+r.k.tags.join(' ')).toLowerCase().includes(q));const total=x.length;x=x.slice(0,200);
+  $('showAll').setAttribute('aria-pressed',S.all);$('showAll').textContent=S.all?'Show changed only':'Show all tickets';
+  $('rows').innerHTML=(x.map(r=>`<details data-id="${esc(r.k.id)}"${open.has(String(r.k.id))?' open':''}><summary><span class="soft">${esc(r.k.id)}</span><b style="font-weight:500">${esc(r.k.subject)}</b><span class="ch">${r.d.map(d=>`<span class="${bad.has(r.k.id)?'hot':''}">${esc(sayD(d))}</span>`).join('')||`<span class="soft">${S.lesson?(r.b.log.length?plural(r.b.log.length,'trigger')+' fired':'No trigger fired'):`Stays in ${esc(group(r.b.k.group_id||''))}`}</span>`}${r.ok?'<span class="good">Approved</span>':''}</span></summary><div class="tr"><div><h3>Now</h3>${trace(r.a)}</div><div><h3>After the change</h3>${trace(r.b)}</div>${S.lesson?'':`<div class="tools">${r.d.length?`<button data-do="ok">${r.ok?'Remove approval':'Approve this change'}</button>`:''}<button data-do="edit">Edit ticket</button><button data-do="del">Delete ticket</button></div>`}</div></details>`).join('')||`<p class="none">${q?'No ticket matches that search.':'No ticket would change. Choose "Show all tickets" to see how each one is handled.'}</p>`)+(total>200?`<p class="small soft">Showing the first 200 of ${total}.</p>`:'');
+}
+const opt=(o,v)=>{const e=Object.entries(o);if(!e.some(([k])=>k===String(v)))e.push([String(v),String(v)]);return e.map(([k,t])=>`<option value="${esc(k)}"${k===String(v)?' selected':''}>${esc(t)}</option>`).join('')};
+const enumOf=f=>f==='group_id'?(S.own?null:{'':'No team',...setBy(S.set).groups}):f==='brand_id'?(S.own?null:setBy(S.set).brands):f==='priority'?{'':'Empty',low:'Low',normal:'Normal',high:'High',urgent:'Urgent'}:f==='status'?{new:'New',open:'Open',pending:'Pending',hold:'On hold',solved:'Solved',closed:'Closed'}:f==='type'?{'':'Empty',question:'Question',incident:'Incident',problem:'Problem',task:'Task'}:f==='update_type'?{Create:'created',Change:'updated'}:f==='comment_is_public'?{true:'public',false:'private',not_relevant:'present',requester_can_see_comment:'present and visible to the customer'}:FLAG.includes(f)?{true:'yes',false:'no'}:f==='ticket_is_public'?{public:'public',private:'private'}:f==='requester_role'?{'end-user':'end user',agent:'agent',admin:'admin'}:f==='satisfaction_score'?{offered:'offered',good:'good',good_with_comment:'good with a comment',bad:'bad',bad_with_comment:'bad with a comment'}:null;
+const box=(id,f,v,l)=>{const e=enumOf(f);return e?`<select id="${id}" aria-label="${l}">${opt(e,v??'')}</select>`:`<input id="${id}" aria-label="${l}" value="${esc(v??'')}">`};
+const opsOf=f=>f==='current_tags'?KNOWN_OPS.tags:isText(f)?KNOWN_OPS.text:COUNT.includes(f)?KNOWN_OPS.count:[...(ORDER[f]?KNOWN_OPS.rank:KNOWN_OPS.plain),...changeOps(f)];
+function editor(){
+  const mark={};R.edits.forEach(e=>{if(e.t&&e.kind!=='removed')mark[e.t.id]=e.kind==='added'?'New':e.kind==='edited'?'Edited':mark[e.t.id]||'Moved'});
+  if(!S.pro.some(t=>t.id===S.sel))S.sel=S.pro[0]?.id;
+  const ff=S.f.toLowerCase(),was={};R.rows.forEach(r=>r.a.log.forEach(l=>was[l.id]=(was[l.id]||0)+1));
+  $('list').innerHTML=S.pro.map((t,i)=>ff&&!JSON.stringify([t.title,t.conditions,t.actions]).toLowerCase().includes(ff)?'':`<li data-id="${esc(t.id)}"><button class="grip" id="h-${esc(t.id)}" aria-label="Move ${esc(t.title)}. Press the up or down arrow key."${ff?' disabled':''}><svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.7"/><circle cx="9" cy="3" r="1.7"/><circle cx="3" cy="9" r="1.7"/><circle cx="9" cy="9" r="1.7"/><circle cx="3" cy="15" r="1.7"/><circle cx="9" cy="15" r="1.7"/></svg></button><button id="t-${esc(t.id)}" data-sel="${esc(t.id)}" aria-current="${t.id===S.sel}"><span class="soft num">${i+1}</span><span class="${t.active===false?'off':''}">${esc(t.title)}</span><em>${mark[t.id]||''}</em><span class="cnt" title="Sample tickets this fires on">${t.active===false?'Off':'\u00d7'+(Z.seen[t.id]||0)}</span></button></li>`).join('')||'<li style="display:block;padding:10px 0">No trigger matches.</li>';
+  const t=S.pro.find(x=>x.id===S.sel),i=S.pro.indexOf(t);
+  if(!t){$('form').innerHTML='<p>No triggers left. Add one or undo.</p>';return}
+  const crow=(c,k,n)=>canTest(c)?`<div class="r"><select id="c-${k}-${n}-field" aria-label="Condition field">${opt(FIELD,c.field)}</select>${noOp(c.field)?'<span class="fixed"></span>':`<select id="c-${k}-${n}-operator" aria-label="Condition rule">${opt(Object.fromEntries(opsOf(c.field).map(o=>[o,isText(c.field)&&TEXTOP[o]||OPS[o]])),c.operator)}</select>`}${noVal(c)?'<span class="fixed"></span>':box(`c-${k}-${n}-value`,c.field,c.value,'Condition value')}<button id="x-${k}-${n}" aria-label="Remove condition">×</button></div>`:`<div class="r a"><span class="fixed">Can't be tested here</span><span class="fixed">${esc(c.field)} ${esc(c.operator||'')} ${esc(c.value??'')}</span><button id="x-${k}-${n}" aria-label="Remove condition">×</button></div>`;
+  const arow=(a,n)=>!canDo(a.field)?`<div class="r a"><span class="fixed">Not run here</span><span class="fixed">${esc(a.field)} ${esc(a.value??'')}</span><button id="x-act-${n}" aria-label="Remove action">×</button></div>`:`<div class="r a"><select id="a-a-${n}-field" aria-label="Action">${opt(ACT,a.field)}</select>${/^notification_/.test(a.field)?`<span class="fixed">${esc(sayA(a))}</span>`:box(`a-a-${n}-value`,a.field,a.value,'Action value')}<button id="x-act-${n}" aria-label="Remove action">×</button></div>`;
+  $('form').innerHTML=`<label for="f-title">Trigger name</label><input id="f-title" value="${esc(t.title)}"><div class="tools" style="margin-top:10px"><label class="on"><input type="checkbox" id="f-on"${t.active!==false?' checked':''}> On</label><button id="up"${i?'':' disabled'}>Move up</button><button id="down"${i<S.pro.length-1?'':' disabled'}>Move down</button><button id="dup">Duplicate</button><button id="del">Delete</button></div>
+  <p id="plain"><b style="font-weight:600">In plain words:</b> ${esc(plain(t))} ${t.active===false?'It is turned off.':`It fires on ${plural(Z.seen[t.id]||0,'ticket')} here${S.cur.some(x=>x.id===t.id)&&(was[t.id]||0)!==(Z.seen[t.id]||0)?`, up or down from ${was[t.id]||0}`.replace('up or down',(Z.seen[t.id]||0)>(was[t.id]||0)?'up':'down'):''}.`}</p>
+  <h3>All of these must be true</h3>${(t.conditions?.all||[]).map((c,n)=>crow(c,'all',n)).join('')}<button id="n-all">Add condition</button>
+  <h3>And at least one of these</h3>${(t.conditions?.any||[]).map((c,n)=>crow(c,'any',n)).join('')||'<p class="soft small" style="margin-bottom:8px">None set, so this part is ignored.</p>'}<button id="n-any">Add condition</button>
+  <h3>Then do this</h3>${(t.actions||[]).map(arow).join('')}<button id="n-act">Add action</button>`;
+}
+function guards(){
+  const ids=[...new Set(R.rows.flatMap(r=>[r.a.k.group_id,r.b.k.group_id]).concat(S.own?[]:Object.keys(setBy(S.set).groups)))].filter(Boolean).sort();
+  const c=(k,l)=>`<label class="on"><input type="checkbox" id="g-${k}"${S.g[k]?' checked':''}> ${l}</label>`;
+  $('guards').innerHTML=`<fieldset><legend>Teams that must not lose tickets</legend><div class="gs">${ids.map(i=>`<label class="on"><input type="checkbox" id="p-${esc(i)}" data-p="${esc(i)}"${S.g.protect.includes(i)?' checked':''}> ${esc(group(i))}</label>`).join('')}</div></fieldset>${c('tags','No ticket loses a tag')}${c('prio','No priority drops')}${c('stat','Statuses stay the same')}${c('mail','Customer emails stay the same')}${c('fire','New and edited triggers fire at least once')}<div class="maxr"><label for="max">Most tickets that may change</label><input id="max" type="number" min="0" value="${S.g.max}"></div>`;
+}
+function editText(e){
+  const n=e.t&&`"${e.t.title}"`;
+  if(e.kind==='added')return `Added ${n} at position ${S.pro.indexOf(e.t)+1}`;
+  if(e.kind==='removed')return `Removed ${n}`;
+  if(e.kind==='moved')return e.t?`Moved ${n} to position ${S.pro.indexOf(e.t)+1}`:'Changed the trigger order';
+  const p=[],o=e.o,t=e.t,df=(a,b,l)=>{const x=(a||[]).map(l),y=(b||[]).map(l);y.filter(i=>!x.includes(i)).forEach(i=>p.push('added '+i));x.filter(i=>!y.includes(i)).forEach(i=>p.push('removed '+i))};
+  if(o.title!==t.title)p.push(`renamed from "${o.title}"`);if((o.active!==false)!==(t.active!==false))p.push(t.active!==false?'turned on':'turned off');
+  df(o.conditions?.all,t.conditions?.all,sayC);df(o.conditions?.any,t.conditions?.any,c=>sayC(c)+' (any)');df(o.actions,t.actions,sayA);
+  return `Edited ${n}: ${p.join('; ')||'reordered its parts'}`;
+}
+function note(){
+  const mv={};R.hit.forEach(r=>r.d.filter(d=>d.f==='group_id').forEach(d=>{const k=group(d.was)+' to '+group(d.now);mv[k]=(mv[k]||0)+1}));
+  $('note').value=!R.edits.length?'No change to describe yet.':['Trigger change note','','Result: '+(R.fail.length?'FAIL, do not save yet':'PASS on the tickets tested'),'','What changes',...R.edits.map(e=>'- '+editText(e)),'','Effect on tickets',`- ${R.hit.length} of ${S.tix.length} tested tickets end up different`,...(R.okayed?[`- ${plural(R.okayed,'change')} approved as intended`]:[]),...Object.entries(mv).map(([k,n])=>`- ${plural(n,'ticket')}: ${k}`),'','Checks',...R.checks.map(c=>{const [a,b]=LABEL[c.id](c);return `- ${c.ok?'Pass':'Fail'}: ${a}${c.ok?'':' ('+b(c)+')'}`})].join('\n');
+}
+// ---------- Events ----------
+$('examples').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=setBy(S.set),x=s.examples.find(y=>'ex-'+y.id===b.id);open.clear();change(()=>{S.pro=exampleOf(s,x);S.sel=x.sel;S.okd={}},x.id)};
+$('fixes').onclick=e=>{const x=FX[e.target.closest('[data-fix]')?.dataset.fix];if(x)change(()=>{S.pro=x.pro;S.sel=x.id})};
+$('mine').onclick=e=>{const x=R.edits[e.target.closest('[data-rv]')?.dataset.rv];if(x)change(()=>{S.pro=revert(S.cur,S.pro,x)})};
+$('scan').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.sel=S.pro.find(t=>String(t.id)===b.dataset.go).id;editor();$('form').scrollIntoView({block:'nearest'});$('f-title')?.focus({preventScroll:true})}};
+$('rows').addEventListener('toggle',e=>{const i=e.target.dataset?.id;if(i)e.target.open?open.add(i):open.delete(i)},true);
+$('q').oninput=e=>{S.q=e.target.value;rows()};
+$('showAll').onclick=()=>{S.all=!S.all;rows()};
+$('undo').onclick=()=>step(undo,redo);$('redo').onclick=()=>step(redo,undo);
+$('reset').onclick=()=>change(()=>{S.pro=copy(S.cur);S.okd={}});
+$('find').oninput=e=>{S.f=e.target.value;editor()};
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&drag)return endDrag(false);
+  if(!(e.ctrlKey||e.metaKey)||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=='checkbox')return;
+  const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?step(redo,undo):step(undo,redo)}else if(k==='y'){e.preventDefault();step(redo,undo)}
+});
+
+// Drag to reorder. The other rows move around the dragged one, so it never leaves the page mid-drag.
+let drag=null,noClick=0;
+$('list').onpointerdown=e=>{const li=e.target.closest('li[data-id]');if(!li||S.f||e.button||(e.pointerType==='touch'&&!e.target.closest('.grip')))return;drag={li,id:e.pointerId,y0:e.clientY,y:e.clientY,dy:0,on:false}};
+addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;drag.y=e.clientY;
+  if(!drag.on){if(Math.abs(drag.y-drag.y0)<5)return;drag.on=true;drag.grab=drag.y0-drag.li.getBoundingClientRect().top;drag.li.classList.add('drag');document.body.classList.add('dragging');requestAnimationFrame(glide)}
+  e.preventDefault();place();
+},{passive:false});
+function place(){
+  const {li}=drag,ul=li.parentNode,want=drag.y-drag.grab,mid=want+li.offsetHeight/2,half=n=>{const b=n.getBoundingClientRect();return b.top+b.height/2};
+  let n;while((n=li.nextElementSibling)&&mid>half(n))ul.insertBefore(n,li);
+  while((n=li.previousElementSibling)&&mid<half(n))ul.insertBefore(n,li.nextSibling);
+  drag.dy+=want-li.getBoundingClientRect().top;li.style.transform=`translateY(${drag.dy}px)`;
+  [...ul.children].forEach((x,i)=>x.querySelector('.num').textContent=i+1);
+}
+function glide(){if(!drag?.on)return;const d=drag.y<70?-9:drag.y>innerHeight-70?9:0;if(d){scrollBy(0,d);place()}requestAnimationFrame(glide)}
+function endDrag(keep){
+  const d=drag;drag=null;document.body.classList.remove('dragging');if(!d?.on)return;noClick=Date.now();
+  const ids=[...$('list').children].map(x=>x.dataset.id),t=S.pro.find(x=>String(x.id)===d.li.dataset.id);
+  if(!keep||ids.join()===S.pro.map(x=>x.id).join())return editor();
+  change(()=>{S.pro=ids.map(i=>S.pro.find(x=>String(x.id)===i));S.sel=t.id});told(t);
+}
+const told=t=>$('live').textContent=`${t.title} is now number ${S.pro.findIndex(x=>x.id===t.id)+1}. ${$('head').textContent}.`;
+addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)endDrag(true)});addEventListener('pointercancel',()=>drag&&endDrag(false));
+$('list').onkeydown=e=>{const d=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0,g=e.target.closest('.grip');if(!d||!g||S.f)return;e.preventDefault();const i=S.pro.findIndex(t=>'h-'+t.id===g.id),j=i+d;if(j<0||j>=S.pro.length)return;const t=S.pro[i];change(()=>{S.pro.splice(j,0,...S.pro.splice(i,1));S.sel=t.id});told(t)};
+
+// Test tickets
+const DRAFT={status:'new',pub:'true',id:null,subject:'',body:'',brand_id:'1',tags:'',priority:'',event:'Create',group_id:''};
+function ticketForm(d){
+  S.draft=d;const f=$('tform');f.hidden=!d;if(!d){f.innerHTML='';return}
+  const F=(k,l,h,w)=>`<div class="${w?'w':''}"><label for="k-${k}">${l}</label>${h}</div>`,inp=k=>`<input id="k-${k}" value="${esc(d[k])}">`;
+  f.innerHTML=`<h3>${d.id==null?'Add a test ticket':'Edit ticket '+esc(d.id)}</h3><div class="tf">${F('subject','Subject',inp('subject'),1)}${F('body','First comment',inp('body'),1)}${F('brand_id','Brand',box('k-brand_id','brand_id',d.brand_id,'Brand'))}${F('priority','Priority',box('k-priority','priority',d.priority,'Priority'))}${F('event','The ticket was just',box('k-event','update_type',d.event,'Ticket event'))}${F('group_id','Team it starts in',box('k-group_id','group_id',d.group_id,'Starting team'))}${F('status','Status',box('k-status','status',d.status,'Status'))}${F('pub','Comment',`<select id="k-pub">${opt({true:'Public',false:'Internal note'},d.pub)}</select>`)}${F('tags','Tags, with spaces between',inp('tags'),1)}</div><div class="tools"><button class="main" type="submit">${d.id==null?'Add ticket':'Save ticket'}</button><button type="button" id="k-cancel">Cancel</button></div>`;
+}
+$('tform').oninput=e=>{const k=e.target.id.slice(2);if(S.draft&&k in S.draft)S.draft[k]=e.target.value};
+$('tform').onclick=e=>{if(e.target.id==='k-cancel')ticketForm(null)};
+$('tform').onsubmit=e=>{e.preventDefault();const d=S.draft;if(!d.subject.trim()){$('k-subject').focus();return}
+  const old=S.tix.find(k=>k.id===d.id),id=old?d.id:Math.max(4100,...S.tix.map(k=>+k.id||0))+1,t={type:'',...old,...d,pub:String(d.pub)!=='false',id,subject:d.subject.trim(),tags:list(d.tags)};
+  ticketForm(null);open.add(String(id));S.all=true;S.q=$('q').value=t.subject;change(()=>{S.tix=old?S.tix.map(k=>k.id===id?t:k):[...S.tix,t]},S.ex)};
+$('addTicket').onclick=()=>{ticketForm({...DRAFT,brand_id:S.own?'':'1'});$('k-subject').focus()};
+$('rows').onclick=e=>{const b=e.target.closest('[data-do]');if(!b)return;const id=b.closest('details').dataset.id,r=R.rows.find(x=>String(x.k.id)===id);
+  if(b.dataset.do==='ok')change(()=>{S.okd={...S.okd};r.ok?delete S.okd[id]:S.okd[id]=sigOf(r.d)},S.ex);
+  else if(b.dataset.do==='del')change(()=>{S.tix=S.tix.filter(k=>k!==r.k)},S.ex);
+  else{ticketForm({...DRAFT,...Object.fromEntries(Object.keys(DRAFT).map(k=>[k,r.k[k]??''])),tags:r.k.tags.join(' '),event:r.k.event||'Create',pub:String(r.k.pub!==false)});$('tform').scrollIntoView({block:'center'});$('k-subject').focus({preventScroll:true})}};
+$('add').onclick=()=>{change(()=>{const id=Math.max(0,...S.pro.concat(S.cur).map(t=>+t.id||0))+1;S.pro.push(T(id,'New trigger',[copy(NEW)],[],[A('priority','normal')]));S.sel=id});$('f-title').focus()};
+$('list').onclick=e=>{const b=e.target.closest('[data-sel]');if(!b||Date.now()-noClick<80)return;S.sel=S.pro.find(t=>String(t.id)===b.dataset.sel).id;editor();$('t-'+S.sel)?.focus()};
+const sel=()=>S.pro.find(t=>t.id===S.sel);
+$('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=S.pro.indexOf(sel()),p=b.id.split('-');
+  const swap=d=>change(()=>{[S.pro[i],S.pro[i+d]]=[S.pro[i+d],S.pro[i]]});
+  if(b.id==='up')swap(-1);else if(b.id==='down')swap(1);
+  else if(b.id==='del')change(()=>{S.pro.splice(i,1);S.sel=S.pro[Math.max(0,i-1)]?.id});
+  else if(b.id==='dup')change(()=>{const c=copy(sel());c.id=Math.max(...S.pro.concat(S.cur).map(t=>+t.id||0))+1;c.title+=' (copy)';S.pro.splice(i+1,0,c);S.sel=c.id});
+  else if(p[0]==='x')change(()=>{const t=sel();(p[1]==='act'?t.actions:t.conditions[p[1]]).splice(+p[2],1)});
+  else if(p[0]==='n')change(()=>{const t=sel();t.conditions=t.conditions||{};if(p[1]==='act')(t.actions=t.actions||[]).push(A('current_tags',''));else(t.conditions[p[1]]=t.conditions[p[1]]||[]).push(C('current_tags','includes',''))})};
+$('form').onchange=e=>{const el=e.target,p=el.id.split('-');change(()=>{const t=sel();
+  if(el.id==='f-title')t.title=el.value||'Untitled trigger';
+  else if(el.id==='f-on')t.active=el.checked;
+  else if(p[0]==='c'){const c=t.conditions[p[1]][+p[2]];c[p[3]]=el.value;if(p[3]==='field'){c.operator=noOp(c.field)?'is':opsOf(c.field)[0];const o=enumOf(c.field);c.value=o?Object.keys(o)[0]:COUNT.includes(c.field)?'0':''}if(noVal(c))delete c.value;else if(c.value===undefined){const o=enumOf(c.field);c.value=o?Object.keys(o)[0]:''}}
+  else if(p[0]==='a'){const a=t.actions[+p[2]];a[p[3]]=el.value;if(p[3]==='field'){const o=enumOf(a.field);a.value=a.field==='notification_user'?['requester_id','Update on your request','Hello']:a.field==='notification_group'?['group_id','Ticket update','Please check this ticket.']:a.field==='notification_webhook'?['webhook','{}']:o?Object.keys(o).filter(Boolean)[0]:''}}})};
+$('guards').onchange=e=>{const el=e.target;if(el.dataset.p)S.g.protect=el.checked?[...S.g.protect,el.dataset.p].sort():S.g.protect.filter(x=>x!==el.dataset.p);else if(el.id==='max')S.g.max=Math.max(0,parseInt(el.value)||0);else S.g[el.id.slice(2)]=el.checked;paint()};
+const clip=async(text,ok)=>{try{await navigator.clipboard.writeText(text);$('copied').textContent=ok}catch{$('note').value=text;$('note').focus();$('note').select();$('copied').textContent='Copying is blocked here. The text is in the box above, so press Ctrl+C.'}setTimeout(()=>$('copied').textContent='',6000)};
+$('copyNote').onclick=()=>clip($('note').value,'Note copied');
+const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+$('copyCsv').onclick=()=>clip([['Ticket','Subject','Team now','Team after','What changes','Approved'],...R.rows.map(r=>[r.k.id,r.k.subject,group(r.a.k.group_id||''),group(r.b.k.group_id||''),r.d.map(sayD).join('; ')||'No change',r.ok?'Yes':''])].map(x=>x.map(cell).join(',')).join('\n'),'Results copied');
+$('copyJson').onclick=()=>clip(JSON.stringify({triggers:S.pro.map((t,i)=>({...t,position:i+1}))},null,2),'Triggers copied');
+
+function take(text){
+  const j=JSON.parse(text),a=Array.isArray(j)?j:j.triggers||j.tickets;
+  if(!Array.isArray(a)||!a.length)throw Error('That JSON has no triggers or tickets list in it.');
+  if(a[0].actions){
+    const t=a.filter(x=>x&&x.actions).map((x,i)=>({...x,id:x.id??i+1,title:String(x.title||'Untitled trigger'),conditions:{all:x.conditions?.all||[],any:x.conditions?.any||[]}})).sort((x,y)=>(x.position??0)-(y.position??0));
+    if(!S.own)S.g={...CHECKS,max:10,protect:[]};S.own=true;S.cur=t;S.pro=copy(t);S.sel=t[0].id;S.ex='';
+        return `Loaded ${plural(t.length,'trigger')}. Now load tickets from the same account, because the practice tickets use different brand and team numbers.`;
+  }
+  if('subject' in a[0]||'raw_subject' in a[0]){
+    const s=v=>v==null?'':String(v);
+    S.tix=a.map((k,i)=>({id:k.id??i+1,subject:s(k.subject||k.raw_subject),body:s(k.body||k.description),brand_id:s(k.brand_id),tags:(k.tags||[]).map(x=>String(x).toLowerCase()),priority:s(k.priority),status:s(k.status||'new'),type:s(k.type),group_id:s(k.group_id),assignee_id:s(k.assignee_id),organization_id:s(k.organization_id),via_id:s(k.via_id),requester_id:s(k.requester_id),ticket_form_id:s(k.ticket_form_id),custom_status_id:s(k.custom_status_id),recipient:s(k.recipient),satisfaction_score:s(k.satisfaction_rating?.score),ticket_is_public:k.is_public===false?'private':'public',event:k.event||'Create',custom:Object.fromEntries((Array.isArray(k.custom_fields)?k.custom_fields:[]).map(f=>[f.id,s(f.value)]))}));
+    if(!S.own)S.g={...CHECKS,max:10,protect:[]};S.own=true;S.ex='';
+    return `Loaded ${plural(S.tix.length,'ticket')}. Each one is tested as if it was just created, starting from the values in the file.`;
+  }
+  throw Error('Each item needs either "actions" (a trigger) or "subject" (a ticket).');
+}
+function load(text){try{const m=take(text);undo=[];redo=[];S.okd={};open.clear();ticketForm(null);paint();$('msg').textContent=m}catch(e){$('msg').textContent='Couldn\u2019t load that. '+(e instanceof SyntaxError?'It isn\u2019t valid JSON. Copy the whole file, from the first { to the last }.':e.message)}}
+$('load').onclick=()=>load($('paste').value);
+for(const i of['fT','fK'])$(i).onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text())};
+$('sample').onclick=()=>{S=W.test=fresh(S.set);undo=[];redo=[];open.clear();ticketForm(null);$('q').value=$('find').value='';$('paste').value='';$('msg').textContent='Back to the practice companies.';paint()};
+
+const ro=new ResizeObserver(flow);
+function start(d){
+  let k=d&&d.pro?d:null;
+  if(!k&&!d?.W)try{k=JSON.parse(localStorage.getItem(KEY))}catch{}
+  const good=x=>x&&Array.isArray(x.pro)&&Array.isArray(x.cur)&&Array.isArray(x.tix)&&x.g;
+  let j=d?.W?{P:d.P,learn:d.W.learn}:null;if(d?.W)k=d.W.test;
+  if(!j)try{j=JSON.parse(localStorage.getItem(KEY+'-learn'))}catch{}
+  if(good(k))W.test={...fresh(),...k,g:{...guardsOf(setBy(k.set)),...k.g}};
+  if(good(j?.learn)&&LESSONS.some(l=>l.id===j.learn.lesson))W.learn={...freshLesson(j.learn.lesson),...j.learn};
+  if(j?.P)P={...P,...j.P};if(!/^(test|learn|guide)$/.test(P.view))P.view='test';
+  S=W[P.view]||W.test;$('q').value=S.q;$('find').value=S.f;paint();if(P.view==='guide')guide();if(S.draft)ticketForm(S.draft);ro.observe($('flow'));
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({W,P}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
